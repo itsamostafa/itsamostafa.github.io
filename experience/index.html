@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <script>
 (function(){
-  // Flag JS availability so reveal animations never hide content without it
+  // Enable the mobile menu
   document.documentElement.classList.add('js');
 
   // Never show /index.html in the address bar
@@ -60,11 +60,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/glass.css">
+<link rel="stylesheet" href="/base.css">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -106,8 +103,7 @@
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="island">
-  <a class="brand" href="/">Ahmed Mostafa</a>
-  <span class="divider"></span>
+  <a class="brand" href="/"><img src="/photo.jpg" width="36" height="36" alt="">Ahmed Mostafa</a>
   <nav class="tabs" id="tabs" aria-label="Primary">
     <a class="tab" href="/" data-path="/">About</a>
     <a class="tab" href="/work/" data-path="/work/">Work</a>
@@ -120,17 +116,16 @@
     <svg class="sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     <svg class="moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
   </button>
-  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <button class="burger" id="burger" aria-controls="tabs" aria-label="Toggle menu" aria-expanded="false">☰</button>
 </header>
 
 <main id="main-content">
 
     <section>
       <div class="wrap">
-        <span class="eyebrow">Ahmed Mostafa · Product Owner &amp; Product Manager Experience</span>
-        <h1 class="head">Where I've <em>built</em></h1>
+        <h1 class="head">Experience</h1>
         <div class="timeline">
-          <div class="reveal tl-item">
+          <div class="tl-item">
             <div class="tl-when">Jul 2025–Present<br><span class="current">Current</span></div>
             <div class="tl-body">
               <h3>Product Owner</h3>
@@ -147,7 +142,7 @@
               </ul>
             </div>
           </div>
-          <div class="reveal tl-item">
+          <div class="tl-item">
             <div class="tl-when">Jan 2024–Jun 2025</div>
             <div class="tl-body">
               <h3>Business Analyst</h3>
@@ -162,7 +157,7 @@
               </ul>
             </div>
           </div>
-          <div class="reveal tl-item">
+          <div class="tl-item">
             <div class="tl-when">Apr 2023–Jan 2024</div>
             <div class="tl-body">
               <h3>Operations &amp; Business Developer Lead</h3>
@@ -174,7 +169,7 @@
               </ul>
             </div>
           </div>
-          <div class="reveal tl-item">
+          <div class="tl-item">
             <div class="tl-when">Feb 2022–Apr 2023</div>
             <div class="tl-body">
               <h3>Business Development Associate</h3>
@@ -193,9 +188,8 @@
 
     <section class="surface">
       <div class="wrap">
-        <span class="eyebrow">Foundation</span>
         <h2 class="head">Education</h2>
-        <div class="reveal edu-card">
+        <div class="edu-card">
           <h3>CIC Canadian International College</h3>
           <div class="org">Sep 2020 – Jun 2025</div>
           <div class="degree">BSc, Electronics and Communications Engineering</div>
@@ -212,9 +206,8 @@
 
     <section>
       <div class="wrap">
-        <span class="eyebrow">Training</span>
-        <h2 class="head">Where I <em>sharpened</em> the craft</h2>
-        <div class="reveal vol-list stagger">
+        <h2 class="head">Courses and certifications</h2>
+        <div class="vol-list">
           <div class="vol-item"><div class="vol-when">Nov 2022</div><div class="vol-body"><h4>Agile Scrum Trainee</h4><div class="org">Orange Digital Center</div><p>Agile vs. Waterfall, Scrum theory, artifacts, pillars, methodologies, and Jira, completed with the Scrum Foundation Professional Certificate (SFPC™).</p></div></div>
           <div class="vol-item"><div class="vol-when">Aug 2024</div><div class="vol-body"><h4>Software Testing Trainee</h4><div class="org">ITI (Information Technology Institute)</div><p>Hands-on software testing: test case design, mobile and API testing (Postman, APIdog), requirement analysis, and bug reporting.</p></div></div>
         </div>
@@ -223,11 +216,10 @@
 
     <section class="surface">
       <div class="wrap">
-        <span class="eyebrow">Skills &amp; Expertise</span>
-        <h2 class="head">What I <em>bring</em></h2>
-        <div class="reveal skill-block">
+        <h2 class="head">Skills</h2>
+        <div class="skill-block">
           <h4>Core Product Skills</h4>
-          <div class="pill-row stagger">
+          <div class="pill-row">
             <span class="pill">BRDs &amp; PRDs</span>
             <span class="pill">User Stories &amp; Acceptance Criteria</span>
             <span class="pill">Backlog Management</span>
@@ -235,18 +227,18 @@
             <span class="pill">Stakeholder Alignment</span>
           </div>
         </div>
-        <div class="reveal skill-block">
+        <div class="skill-block">
           <h4>Domain Expertise</h4>
-          <div class="pill-row stagger">
+          <div class="pill-row">
             <span class="pill">Fintech &amp; Investment Operations</span>
             <span class="pill">Regulatory Compliance</span>
             <span class="pill">Enterprise SaaS / B2B</span>
             <span class="pill">AI-Native Product Thinking</span>
           </div>
         </div>
-        <div class="reveal skill-block">
+        <div class="skill-block">
           <h4>Certifications</h4>
-          <div class="pill-row stagger">
+          <div class="pill-row">
             <span class="pill cert">PSPO™ I: Professional Scrum Product Owner I (Scrum.org)</span>
             <span class="pill cert">SFPC™: Scrum Foundation Professional Certificate</span>
           </div>

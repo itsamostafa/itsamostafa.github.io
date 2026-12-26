@@ -1,4 +1,4 @@
-/* Shared behaviour for every page: nav, theme toggle, scroll reveal, cursor comet. */
+/* Shared navigation, theme and project gallery. */
 (function(){
 
   // ---- Mark the tab for the page we're on ----
@@ -67,66 +67,13 @@
   // ---- CV preview: fall back to buttons where the browser can't show PDFs inline ----
   if(navigator.pdfViewerEnabled === false){ document.documentElement.classList.add('no-pdf'); }
 
-  // ---- Scroll reveal ----
-  var io = ('IntersectionObserver' in window)
-    ? new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
-    : null;
-
-  var els = document.querySelectorAll('.reveal');
-  Array.prototype.forEach.call(els, function(t){
-    if(io){ io.observe(t); } else { t.classList.add('in'); }
-  });
-  requestAnimationFrame(function(){
-    Array.prototype.forEach.call(els, function(t){
-      if(t.getBoundingClientRect().top < window.innerHeight * 0.9){
-        t.classList.add('in');
-        if(io) io.unobserve(t);
-      }
+  var projects = document.querySelectorAll('.project');
+  var current = 0;
+  document.querySelectorAll('.controls button').forEach(function(button, index){
+    button.addEventListener('click', function(){
+      projects[current].hidden = true;
+      current = (current + (index ? 1 : -1) + projects.length) % projects.length;
+      projects[current].hidden = false;
     });
   });
-})();
-
-/* ---- Cursor comet ---- */
-(function(){
-  if(window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var HOVER_SEL = 'a, button, .tab, .btn, .pill, .feature, .hl-card, .case-cell, .stat';
-  var mx = -100, my = -100;
-  var hoverTarget = null;
-
-  document.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; });
-  document.addEventListener('mouseover', function(e){
-    var t = e.target.closest(HOVER_SEL);
-    if(t) hoverTarget = t;
-  });
-  document.addEventListener('mouseout', function(e){
-    var t = e.target.closest(HOVER_SEL);
-    if(t && t === hoverTarget) hoverTarget = null;
-  });
-
-  var N = 8;
-  var dots = Array.from({ length: N }, function(){
-    var d = document.createElement('div');
-    d.className = 'cur-comet-dot';
-    document.body.appendChild(d);
-    return d;
-  });
-  var hist = Array.from({ length: N }, function(){ return { x: mx, y: my }; });
-  var tick = 0;
-
-  (function frame(){
-    tick++;
-    if(tick % 2 === 0){ hist.pop(); hist.unshift({ x: mx, y: my }); }
-    dots.forEach(function(d, i){
-      var p = hist[i];
-      var scale = 1 - i / N;
-      d.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-50%) scale(' + scale + ')';
-      d.style.opacity = (1 - i / N) * 0.8;
-      d.classList.toggle('hover', !!hoverTarget);
-    });
-    requestAnimationFrame(frame);
-  })();
 })();

@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <script>
 (function(){
-  // Flag JS availability so reveal animations never hide content without it
+  // Enable the mobile menu
   document.documentElement.classList.add('js');
 
   // Never show /index.html in the address bar
@@ -60,11 +60,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/glass.css">
+<link rel="stylesheet" href="/base.css">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ContactPage",
@@ -106,8 +103,7 @@
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="island">
-  <a class="brand" href="/">Ahmed Mostafa</a>
-  <span class="divider"></span>
+  <a class="brand" href="/"><img src="/photo.jpg" width="36" height="36" alt="">Ahmed Mostafa</a>
   <nav class="tabs" id="tabs" aria-label="Primary">
     <a class="tab" href="/" data-path="/">About</a>
     <a class="tab" href="/work/" data-path="/work/">Work</a>
@@ -120,19 +116,18 @@
     <svg class="sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     <svg class="moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
   </button>
-  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <button class="burger" id="burger" aria-controls="tabs" aria-label="Toggle menu" aria-expanded="false">☰</button>
 </header>
 
 <main id="main-content">
 
   <div class="contact-panel">
-    <div class="reveal contact-card">
-      <span class="eyebrow">Contact Ahmed Mostafa</span>
-      <h1>Let's build something <em>great!</em></h1>
+    <div class="contact-card">
+      <h1 class="head">Get in touch</h1>
       <p>I'm open to full-time Product Owner and Product Manager roles and select freelance engagements. Cairo-based, remote-friendly, and willing to relocate.</p>
       <div class="contact-links">
-        <a class="btn primary" href="mailto:ahmed.mostafa.works@gmail.com">Email me</a>
-        <a class="btn ghost" href="https://linkedin.com/in/eng-ahmedmostafa" target="_blank" rel="noopener">in linkedin.com/in/eng-ahmedmostafa</a>
+        <a class="btn primary" href="mailto:ahmed.mostafa.works@gmail.com">ahmed.mostafa.works@gmail.com</a>
+        <a class="btn ghost" href="https://linkedin.com/in/eng-ahmedmostafa" target="_blank" rel="noopener">LinkedIn <svg width="0.85em" height="0.85em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
       </div>
       <div class="foot-meta">
         <span>Cairo, Egypt · Willing to Relocate</span>
@@ -159,7 +154,7 @@
       <a class="footer-link" href="mailto:ahmed.mostafa.works@gmail.com">Email</a>
       <a class="footer-link" href="https://linkedin.com/in/eng-ahmedmostafa" target="_blank" rel="noopener">LinkedIn</a>
       <a class="footer-link" href="/ahmed-mostafa-product.pdf" download="Ahmed Mostafa - Product.pdf">CV (PDF)</a>
-      <a class="btn primary footer-cta" href="mailto:ahmed.mostafa.works@gmail.com">Email me</a>
+      <a class="btn primary footer-cta" href="mailto:ahmed.mostafa.works@gmail.com">ahmed.mostafa.works@gmail.com</a>
     </div>
   </div>
 </footer>

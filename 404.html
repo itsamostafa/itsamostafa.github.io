@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script>
 (function(){
-  // Flag JS availability so reveal animations never hide content without it
+  // Enable the mobile menu
   document.documentElement.classList.add('js');
 
   // Never show /index.html in the address bar
@@ -41,11 +41,8 @@
 <title>Page not found | Ahmed Mostafa</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/glass.css">
+<link rel="stylesheet" href="/base.css">
 <style>
   .nf{ min-height:70vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:120px 24px 60px; }
   .nf-code{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-text); display:block; margin-bottom:14px; }
@@ -56,8 +53,7 @@
 <body>
 
 <header class="island">
-  <a class="brand" href="/">Ahmed Mostafa</a>
-  <span class="divider"></span>
+  <a class="brand" href="/"><img src="/photo.jpg" width="36" height="36" alt="">Ahmed Mostafa</a>
   <nav class="tabs" id="tabs" aria-label="Primary">
     <a class="tab" href="/" data-path="/">About</a>
     <a class="tab" href="/work/" data-path="/work/">Work</a>
@@ -70,7 +66,7 @@
     <svg class="sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     <svg class="moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
   </button>
-  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <button class="burger" id="burger" aria-controls="tabs" aria-label="Toggle menu" aria-expanded="false">☰</button>
 </header>
 
 <main id="main-content">

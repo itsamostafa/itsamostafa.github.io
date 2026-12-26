@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <script>
 (function(){
-  // Flag JS availability so reveal animations never hide content without it
+  // Enable the mobile menu
   document.documentElement.classList.add('js');
 
   // Never show /index.html in the address bar
@@ -62,11 +62,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/glass.css">
+<link rel="stylesheet" href="/base.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -176,8 +173,7 @@
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="island">
-  <span class="brand">Ahmed Mostafa</span>
-  <span class="divider"></span>
+  <a class="brand" href="/"><img src="/photo.jpg" width="36" height="36" alt="">Ahmed Mostafa</a>
   <nav class="tabs" id="tabs" aria-label="Primary">
     <a class="tab active" href="/" data-path="/">About</a>
     <a class="tab" href="/work/" data-path="/work/">Work</a>
@@ -190,158 +186,108 @@
     <svg class="sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     <svg class="moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
   </button>
-  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <button class="burger" id="burger" aria-controls="tabs" aria-label="Toggle menu" aria-expanded="false">☰</button>
 </header>
 
 <main id="main-content">
-
-    <div class="hero">
-      <div class="hero-grid reveal stagger">
-        <div>
-          <h1 class="hero-title"><span class="kicker">Ahmed Mostafa · PSPO™ I Product Owner &amp; Builder</span>Complex systems in. Simple products <em>out</em>.</h1>
-          <p class="hero-bio">
-            I'm a Product Owner at <b>Areeb Technology</b>, merging <b>2 legal and financial investment systems</b>
-            into one fintech platform with <b>6 delivery squads</b>. I trained as an electronics engineer and
-            worked in software testing before product, so I know early whether something can be built.
-            <b>PSPO™ I</b> certified: I treat the backlog as a strategy, not a to-do list.
-            Outside work, I prototype AI-native tools. Open to Product Owner and Product Manager roles.
-          </p>
-          <div class="hero-ctas">
-            <a class="btn primary" href="/work/">See the work →</a>
-            <a class="btn ghost" href="#builder-proof">What I'm building</a>
-            <a class="btn ghost" href="/cv/">View CV</a>
-          </div>
-        </div>
-        <div class="hero-photo">
-          <img src="/photo.jpg" width="400" height="400" fetchpriority="high" decoding="async" alt="Ahmed Mostafa, Product Owner and builder based in Cairo, Egypt">
-        </div>
-      </div>
-      <div class="reveal stats stagger">
-        <div class="stat float"><span class="n">2 systems unified</span><span class="l">Into one fintech platform</span></div>
-        <div class="stat float"><span class="n">6 delivery squads</span><span class="l">One roadmap, one backlog</span></div>
-        <div class="stat float"><span class="n">30% less rework</span><span class="l">Clearer stories, fewer surprises</span></div>
-        <div class="stat float"><span class="n">AI-native builder</span><span class="l">Prototyping · Arabic &amp; English</span></div>
+  <div class="intro">
+    <div class="bio">
+      <span class="availability">Open to product roles</span>
+      <h1>I’m Ahmed, a Product Owner <span>based in Cairo.</span></h1>
+      <p>At <strong>Areeb Technology</strong>, I work with six teams to bring two investment systems together. I own the roadmap, from the rules behind an approval to the dashboard people use to track it.</p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="/work/">Explore my work <span>→</span></a>
+        <a class="btn ghost" href="/cv/">View CV</a>
       </div>
     </div>
 
-    <section>
-      <div class="wrap">
-        <span class="eyebrow">Right Now</span>
-        <h2 class="head">What I'm <em>focused on</em></h2>
-        <div class="reveal now-card">
-          <ul class="stagger">
-            <li><span class="now-label">Shipping</span><span>Fintech and enterprise SaaS products at <b>Areeb Technology</b>, end to end: approval flows, transaction logic, and the dashboards operations teams use every day.</span></li>
-            <li><span class="now-label">Building</span><span><b>Productology</b>, an AI-native workspace for PMs. I prototype it myself with <b>Claude</b>, <b>Replit</b>, and my own AI workflows.</span></li>
-            <li><span class="now-label">Learning</span><span><b>Multi-tenant SaaS architecture</b> and pricing: tenant isolation, access control, and modular packaging.</span></li>
-            <li><span class="now-label">Open to</span><span>Full-time Product Owner / Product Manager roles and select freelance PRD work. Based in Cairo, happy to work remotely, willing to relocate.</span></li>
-          </ul>
-        </div>
+    <div class="showcase" role="region" aria-label="Selected projects" aria-roledescription="carousel">
+      <div aria-live="polite">
+        <a class="project" href="/work/#investment">
+          <div class="art investment" aria-hidden="true">
+            <div class="screen">
+              <div class="toolbar"><i></i>Investments <small>Overview　 /　 Portfolio</small><b>AM</b></div>
+              <div class="report">
+                Portfolio value
+                <div class="amount">$248,500.00 <small>+12.4%</small></div>
+                <svg viewBox="0 0 400 110" fill="none">
+                  <defs>
+                    <linearGradient id="fill" x2="0" y2="1"><stop stop-color="#5273ff" stop-opacity=".32"/><stop offset="1" stop-color="#5273ff" stop-opacity="0"/></linearGradient>
+                    <path id="trend" d="M0 94L12 87 20 89 35 75 45 79 57 67 70 70 82 60 98 65 107 56 116 62 130 48 142 53 158 35 167 40 180 36 189 46 198 42 207 55 221 58 237 43 247 48 265 29 276 32 287 21 295 26 308 17 318 21 330 14 338 25 350 20 370 27 385 12 400 6"/>
+                  </defs>
+                  <path d="M0 25H400M0 55H400M0 85H400" stroke="#eaeaf0" stroke-dasharray="4 3"/>
+                  <path d="M0 94L12 87 20 89 35 75 45 79 57 67 70 70 82 60 98 65 107 56 116 62 130 48 142 53 158 35 167 40 180 36 189 46 198 42 207 55 221 58 237 43 247 48 265 29 276 32 287 21 295 26 308 17 318 21 330 14 338 25 350 20 370 27 385 12 400 6V110H0Z" fill="url(#fill)"/>
+                  <use href="#trend" stroke="#355bf0" stroke-width="3" stroke-linejoin="round"/>
+                  <circle cx="287" cy="21" r="5" fill="#345afa" stroke="white" stroke-width="2"/>
+                </svg>
+                <div class="months"><div>Jan</div><div>Feb</div><div>Mar</div><div>Apr</div><div>May</div><div>Jun</div></div>
+                <div class="transactions">Recent transactions</div>
+              </div>
+            </div>
+            <div class="notice"><b>✓</b><div>Investment approved<small>All reviews complete</small></div></div>
+          </div>
+          <strong>Investment platform <svg width="0.85em" height="0.85em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></strong>
+          <span>Fintech · Dashboard concept</span>
+        </a>
+        <a class="project" href="/work/meta-wizard-prd/" hidden>
+          <div class="art setup" aria-hidden="true">
+            <div class="dialog">
+              <small>STEP 3 OF 5</small>
+              <div class="progress"></div>
+              <b>Connect Instagram</b>
+              Choose a profile for your business.
+              <div class="choice"><i></i> @sheglow.store</div>
+              <div class="next">Continue →</div>
+            </div>
+          </div>
+          <strong>Meta business setup <svg width="0.85em" height="0.85em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></strong>
+          <span>Onboarding · Wizard concept</span>
+        </a>
+        <a class="project" href="/work/amazon-listing-wizard/" hidden>
+          <div class="art listing" aria-hidden="true">
+            <div class="dialog">
+              <small>LISTING PREVIEW</small>
+              <b><svg class="headphones" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><path d="M9 39v-9a23 23 0 0 1 46 0v9"/><rect x="6" y="32" width="13" height="23" rx="5"/><rect x="45" y="32" width="13" height="23" rx="5"/></svg>Studio headphones</b>
+              Electronics　 /　 Audio
+              <div class="choice">Quantity　 24　　 Price　 $89.00</div>
+              <div class="next">✓　 Ready to publish</div>
+            </div>
+          </div>
+          <strong>Amazon listing wizard <svg width="0.85em" height="0.85em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></strong>
+          <span>E-commerce · Listing concept</span>
+        </a>
       </div>
-    </section>
-
-    <section class="surface" id="builder-proof">
-      <div class="wrap">
-        <span class="eyebrow">Builder Proof</span>
-        <h2 class="head">I don't just spec it. I <em>build</em> it.</h2>
-        <p class="fw-def">Tools like Claude and Replit have made the distance between an idea and a working prototype very short. <b>I use that to test ideas in code before asking a team to commit a sprint to them.</b></p>
-
-        <div class="case reveal">
-          <div class="case-top">
-            <span class="case-badge">Featured &middot; Personal Project</span>
-            <h3>Productology: An AI-Native Workspace for PMs</h3>
-            <p>The tool I wanted for my own product work, so I'm building it. Prompt libraries and file context are part of the product, not something you copy between chat windows.</p>
-          </div>
-          <div class="case-grid stagger">
-            <div class="case-cell result"><h4>Progress</h4><p><span class="metric">4 systems specced</span>Prompt libraries, file management, caching, and rate limiting, each planned as its own release.</p></div>
-            <div class="case-cell"><h4>The pain</h4><p>PM work still means spreadsheets, docs, and a new chat window for every spec, rebuilding the same structure each time.</p></div>
-            <div class="case-cell"><h4>How I build</h4><p>I prototype with Claude and Replit, test the workflow on my own specs, and cut anything that doesn't earn its place.</p></div>
-            <div class="case-cell"><h4>Why it matters</h4><p>When I've built something myself, I can talk to engineers about trade-offs from experience, not guesses.</p></div>
-          </div>
-          <a class="case-open" href="/work/">See all projects <span class="arrow">&rarr;</span></a>
-        </div>
-
-        <div class="reveal hl-grid stagger">
-          <div class="hl-card"><div class="hl-tags"><span>Automation</span><span>Scripting</span></div><h3>Sprint Reporting, Automated</h3><p>I replaced a manual reporting routine with a script that turns raw sprint data into executive reports on cost, efficiency, and commits.</p></div>
-          <div class="hl-card"><div class="hl-tags"><span>Django</span><span>E-commerce</span></div><h3>SheGlow Storefront</h3><p>An accessories storefront for the Egyptian market. I wrote the spec and built the Django site myself.</p></div>
-          <div class="hl-card"><div class="hl-tags"><span>IoT</span><span>ITIDA &amp; ASRT</span></div><h3>FleetX</h3><p>A smart fleet management system. I led a team of four from concept to a working system, backed by ITIDA and ASRT.</p></div>
-        </div>
+      <div class="controls">
+        <button type="button" aria-label="Previous project">←</button>
+        <button type="button" aria-label="Next project">→</button>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section>
-      <div class="wrap">
-        <span class="eyebrow">Cross-Functional Alignment</span>
-        <h2 class="head">Three yeses before we <em>build</em></h2>
-        <p class="fw-def">Most rework isn't a coding problem. It happens when someone who should have weighed in didn't. <b>I get three groups to agree before a story reaches a sprint.</b></p>
-        <div class="reveal fw-grid stagger">
-          <div class="fw-card">
-            <span class="fw-k">Compliance</span>
-            <h3>Can we stand behind it?</h3>
-            <p>Regulatory needs go into the acceptance criteria up front, so nobody discovers them after launch.</p>
-          </div>
-          <div class="fw-card">
-            <span class="fw-k">Engineering</span>
-            <h3>Can we build it as written?</h3>
-            <p>Edge cases are written down, not left as "TBD." If the edge cases are missing, the estimate is a guess.</p>
-          </div>
-          <div class="fw-card">
-            <span class="fw-k">Business</span>
-            <h3>Is it worth the sprint?</h3>
-            <p>If nobody will defend a story at review, it shouldn't be in the backlog.</p>
-          </div>
-        </div>
-        <div class="reveal fw-rule">
-          <span class="fw-k">The rule</span>
-          <p><b>No answer isn't a yes.</b> If compliance hasn't objected, they may simply not have read it yet. Most change requests I've seen trace back to someone nobody asked.</p>
-          <a class="fw-more" href="/writing/backlog-is-a-contract/">Read the longer essay &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="surface">
-      <div class="wrap">
-        <span class="eyebrow">About Me</span>
-        <h2 class="head">Engineer first. <em>Builder</em> always.</h2>
-        <div class="reveal about-grid stagger">
-          <div>
-            <h3>My Journey</h3>
-            <p>
-              I started in Electronics &amp; Communications Engineering, where I led a team building <b>FleetX</b>,
-              a smart fleet management system backed by ITIDA and ASRT. From there I moved into software testing,
-              then into product. Today I turn fintech and investment workflows into features for a live enterprise
-              SaaS platform. Along the way I founded and led CIC's Google Developer Student Club (Top 50 globally,
-              Top 20 MENA at the Google Solution Challenge) and ran programs with IEEE and Google Developer Groups.
-            </p>
-          </div>
-          <div>
-            <h3>How I work</h3>
-            <p>
-              I start with the user's problem. I talk to the people dealing with it and watch where they get stuck.
-              Then I check feasibility early. My engineering and testing background means I spot the edge case
-              or integration that could break a plan before it reaches a sprint. What the team gets from me is
-              short and specific: the problem, what matters, and how we'll know it works. Engineers can start
-              building without another meeting.
-            </p>
-          </div>
-        </div>
-        <div class="reveal feature-grid stagger">
-          <div class="feature"><h4>Close to the Customer</h4><p>I work from what users actually struggle with, not what a stakeholder assumes they need.</p></div>
-          <div class="feature"><h4>Engineer's Feasibility</h4><p>I raise technical risks and edge cases early, before they cost a sprint.</p></div>
-          <div class="feature"><h4>Clarity Over Ceremony</h4><p>Clear requirements mean teams spend their time building, not sitting in meetings.</p></div>
-          <div class="feature"><h4>Full-Cycle Delivery</h4><p>I stay with a feature from discovery through UAT and rollout.</p></div>
-        </div>
-      </div>
-    </section>
-
-  <section>
-    <div class="wrap">
-      <div class="page-nav">
-        <span></span>
-        <a href="/work/">See the work &rarr;</a>
-      </div>
+  <section class="story">
+    <h2>How I got here</h2>
+    <div>
+      <p>I studied electronics and communications engineering, then worked in software testing. I still think like a tester when I write a product spec. What happens if someone loses access halfway through an approval? Who can pick it up again?</p>
+      <p>At Areeb, I bring those questions to engineering, compliance and operations before we plan a sprint. That’s helped us cut rework by <strong>30%</strong>.</p>
+      <a href="/experience/">More about my experience →</a>
     </div>
   </section>
-
+  <section class="story" id="builder-proof">
+    <h2>On my desk</h2>
+    <div>
+      <p>I kept pasting the same background into a new chat every time I started a spec. So I’m building <strong>Productology</strong>, a workspace that keeps my files and prompts together. I test it on my own product documents.</p>
+      <a href="/work/#productology">See the project →</a>
+    </div>
+  </section>
+  <section class="story">
+    <h2>Writing</h2>
+    <div class="essays">
+      <a href="/writing/meta-api-to-wizard/">Turning a sprawling API into a five-step wizard <svg width="0.85em" height="0.85em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <a href="/writing/backlog-is-a-contract/">Your backlog is a contract, not a to-do list <svg width="0.85em" height="0.85em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <a href="/writing/engineer-to-product-owner/">What an engineering background changes, and what it doesn’t <svg width="0.85em" height="0.85em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <a href="/writing/">All writing →</a>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
