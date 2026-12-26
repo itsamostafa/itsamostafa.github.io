@@ -90,7 +90,7 @@
   if (copy && navigator.clipboard?.writeText) {
     copy.hidden = false;
     const label = copy.querySelector('span');
-    const email = document.querySelector('.contact-links a[href^="mailto:"]').textContent;
+    const email = document.querySelector('.contact-links a[href^="mailto:"]').href.slice(7);
     let request = 0, timer;
     copy.onclick = async () => {
       const id = ++request;
@@ -134,4 +134,35 @@
     button.onclick = () => select(current + (i ? 1 : -1));
   });
   select(0);
+})();
+
+(() => {
+  const link = document.querySelector('[data-book]');
+  if (!link || !window.HTMLDialogElement) return;
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const dialog = document.createElement('dialog');
+    dialog.className = 'booking';
+    dialog.setAttribute('aria-label', 'Intro Call');
+    dialog.innerHTML = `<form method="dialog"><strong>Intro Call · 30 min</strong>
+      <button aria-label="Close booking">×</button></form>
+      <iframe title="Choose a time with Ahmed Mostafa"></iframe>`;
+    const url = new URL(link.href);
+    url.search = new URLSearchParams({
+      embed_domain: location.hostname, embed_type: 'Inline',
+      hide_event_type_details: '1', primary_color: '244dda'
+    });
+    dialog.querySelector('iframe').src = url.href;
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      link.focus({preventScroll: true});
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
 })();
