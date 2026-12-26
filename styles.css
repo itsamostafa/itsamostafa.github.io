@@ -350,5 +350,3 @@ html:not(.js) .controls { display:none }
   .hero-ctas { gap:8px }
   .bio .btn { padding-inline:14px }
 }
-
-.rotation-toggle { display:block; margin:0 0 8px auto; min-height:44px; color:var(--muted); text-decoration:underline; text-underline-offset:4px }

@@ -130,7 +130,6 @@
     });
   }
   const showcase = picker.closest('.showcase');
-  const rotation = showcase.querySelector('.rotation-toggle');
   const announcements = showcase.querySelector('[aria-live]');
   let playing = !reduced.matches;
   let timer;
@@ -138,7 +137,6 @@
 
   function schedule(){
     clearTimeout(timer);
-    rotation.textContent = playing ? 'Pause slideshow' : 'Play slideshow';
     const running = playing && !hovering && !showcase.contains(document.activeElement) && !document.hidden;
     announcements.setAttribute('aria-live', running ? 'off' : 'polite');
     if (running) {
@@ -155,11 +153,6 @@
     select(index);
   }
 
-  rotation.hidden = false;
-  rotation.onclick = () => {
-    playing = !playing;
-    schedule();
-  };
   showcase.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch') return;
     hovering = true;
