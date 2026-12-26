@@ -116,6 +116,8 @@ dialog.booking {
   height:52px; margin:0; padding:0 8px 0 20px; font-size:15px;
 }
 .booking button { cursor:pointer; width:44px; height:44px; border:0; background:none; color:inherit; font-size:26px }
+/* Match Calendly’s native color scheme so browsers preserve its transparent margins. */
+.booking iframe { color-scheme:light; background:var(--surface) }
 .booking iframe { display:block; width:100%; height:calc(100% - 52px); border:0 }
 @media (max-width:640px) {
   dialog.booking { width:100vw; height:100vh; height:100dvh; border-radius:0 }
