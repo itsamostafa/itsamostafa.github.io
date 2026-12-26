@@ -129,11 +129,59 @@
       else project.removeAttribute('aria-current');
     });
   }
-  options.forEach((button,i) => button.onclick = () => select(i));
-  document.querySelectorAll('.controls button').forEach((button,i) => {
-    button.onclick = () => select(current + (i ? 1 : -1));
+  const showcase = picker.closest('.showcase');
+  const rotation = showcase.querySelector('.rotation-toggle');
+  const announcements = showcase.querySelector('[aria-live]');
+  let playing = !reduced.matches;
+  let timer;
+  let hovering = showcase.matches(':hover');
+
+  function schedule(){
+    clearTimeout(timer);
+    rotation.textContent = playing ? 'Pause slideshow' : 'Play slideshow';
+    const running = playing && !hovering && !showcase.contains(document.activeElement) && !document.hidden;
+    announcements.setAttribute('aria-live', running ? 'off' : 'polite');
+    if (running) {
+      timer = setTimeout(() => {
+        select(current + 1);
+        schedule();
+      }, 6000);
+    }
+  }
+
+  function choose(index){
+    playing = false;
+    schedule();
+    select(index);
+  }
+
+  rotation.hidden = false;
+  rotation.onclick = () => {
+    playing = !playing;
+    schedule();
+  };
+  showcase.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    hovering = true;
+    schedule();
+  });
+  showcase.addEventListener('pointerleave', () => {
+    hovering = false;
+    schedule();
+  });
+  showcase.addEventListener('focusin', schedule);
+  showcase.addEventListener('focusout', () => setTimeout(schedule, 0));
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) playing = false;
+    schedule();
+  });
+  options.forEach((button, i) => button.onclick = () => choose(i));
+  showcase.querySelectorAll('.controls button').forEach((button, i) => {
+    button.onclick = () => choose(current + (i ? 1 : -1));
   });
   select(0);
+  schedule();
 })();
 
 (() => {
