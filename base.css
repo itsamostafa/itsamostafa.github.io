@@ -103,3 +103,20 @@ body { transition:none }
 }
 .invite { margin-block:42px 0; padding-block:22px; border-top:1px solid var(--line); color:var(--body-text); font-size:16px }
 .invite a { display:inline-block; color:var(--accent-text); font-weight:600; text-underline-offset:4px }
+
+body:has(.booking[open]) { overflow:hidden }
+dialog.booking {
+  width:min(96vw, 990px); height:min(94vh, 780px); height:min(94dvh, 780px);
+  max-width:100vw; max-height:100dvh; margin:auto; padding:0;
+  border:0; border-radius:18px; background:white; color:#161719; overflow:hidden;
+}
+.booking::backdrop { background:rgb(12 19 35 / 58%) }
+.booking form {
+  display:flex; align-items:center; justify-content:space-between;
+  height:52px; margin:0; padding:0 8px 0 20px; font-size:15px;
+}
+.booking button { cursor:pointer; width:44px; height:44px; border:0; background:none; color:inherit; font-size:26px }
+.booking iframe { display:block; width:100%; height:calc(100% - 52px); border:0 }
+@media (max-width:640px) {
+  dialog.booking { width:100vw; height:100vh; height:100dvh; border-radius:0 }
+}
