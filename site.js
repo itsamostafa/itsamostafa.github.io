@@ -191,9 +191,14 @@
       <button aria-label="Close booking">×</button></form>
       <iframe title="Choose a time with Ahmed Mostafa"></iframe>`;
     const url = new URL(link.href);
+    const theme = getComputedStyle(document.documentElement);
+    const color = name => theme.getPropertyValue(name).trim().replace(/^#/, '');
     url.search = new URLSearchParams({
       embed_domain: location.hostname, embed_type: 'Inline',
-      hide_event_type_details: '1', primary_color: '244dda'
+      hide_event_type_details: '1',
+      ...(document.documentElement.dataset.theme === 'dark'
+        ? { background_color: color('--surface'), text_color: color('--ink'), primary_color: color('--accent-text') }
+        : { primary_color: '244dda' })
     });
     dialog.querySelector('iframe').src = url.href;
     dialog.addEventListener('click', e => {

@@ -108,7 +108,7 @@ body:has(.booking[open]) { overflow:hidden }
 dialog.booking {
   width:min(96vw, 990px); height:min(94vh, 780px); height:min(94dvh, 780px);
   max-width:100vw; max-height:100dvh; margin:auto; padding:0;
-  border:0; border-radius:18px; background:white; color:#161719; overflow:hidden;
+  border:0; border-radius:18px; background:var(--surface); color:var(--ink); overflow:hidden;
 }
 .booking::backdrop { background:rgb(12 19 35 / 58%) }
 .booking form {
