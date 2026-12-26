@@ -240,19 +240,6 @@
   © <span id="y"></span> Ahmed Mostafa · <a href="/">Home</a> · <a href="/writing/">Writing</a> · <a href="mailto:ahmed.mostafa.works@gmail.com">Email</a> · <a href="https://linkedin.com/in/eng-ahmedmostafa" target="_blank" rel="noopener">LinkedIn</a>
   <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </footer>
-<script>
-(function(){
-  var btn = document.getElementById('themeToggle');
-  if(!btn) return;
-  btn.addEventListener('click', function(){
-    var root = document.documentElement;
-    var current = root.getAttribute('data-theme');
-    var isDark = current === 'dark';
-    var next = isDark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try{ localStorage.setItem('theme-v2', next); }catch(e){}
-  });
-})();
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>

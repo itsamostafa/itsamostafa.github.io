@@ -30,13 +30,21 @@
     tabsNav.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
     burger.textContent = '☰';
+    burger.setAttribute('aria-label','Open menu');
   }
 
   if(tabsNav && burger){
-    burger.addEventListener('click', function(){
+    closeMenu();
+    burger.closest('header').addEventListener('focusout', function(event){
+      if (event.relatedTarget && !this.contains(event.relatedTarget)) closeMenu();
+    });
+    matchMedia('(max-width:880px)').addEventListener('change', closeMenu);
+    burger.addEventListener('click', function(event){
       var open = tabsNav.classList.toggle('open');
       burger.setAttribute('aria-expanded', open);
       burger.textContent = open ? '✕' : '☰';
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open && !event.detail) tabs[0].focus();
     });
     tabs.forEach(function(a){ a.addEventListener('click', closeMenu); });
     document.addEventListener('click', function(e){
@@ -53,27 +61,77 @@
     });
   }
 
-  // ---- Theme toggle ----
-  var themeToggle = document.getElementById('themeToggle');
-  if(themeToggle){
-    themeToggle.addEventListener('click', function(){
-      var root = document.documentElement;
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try{ localStorage.setItem('theme-v2', next); }catch(e){}
-    });
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.querySelector('#themeToggle');
+  let transition;
+  let dark = root.dataset.theme === 'dark';
+  function labelTheme(){
+    toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  labelTheme();
+  toggle.addEventListener('click', () => {
+    dark = !dark;
+    function apply(){
+      root.dataset.theme = dark ? 'dark' : 'light';
+      labelTheme();
+      try { localStorage.setItem('theme-v2', root.dataset.theme); } catch {}
+    }
+    transition?.skipTransition();
+    if (reduced.matches || !document.startViewTransition) return apply();
+    const box = toggle.getBoundingClientRect();
+    root.style.setProperty('--origin', (box.left + box.width/2)+'px '+(box.top + box.height/2)+'px');
+    transition = document.startViewTransition(apply);
+  });
+
+  if(navigator.pdfViewerEnabled === false) root.classList.add('no-pdf');
+
+  const copy = document.querySelector('.copy');
+  if (copy && navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    const label = copy.querySelector('span');
+    const email = document.querySelector('.contact-links a[href^="mailto:"]').textContent;
+    let request = 0, timer;
+    copy.onclick = async () => {
+      const id = ++request;
+      clearTimeout(timer);
+      copy.classList.remove('copied');
+      label.textContent = 'Copying…';
+      try {
+        await navigator.clipboard.writeText(email);
+        if (id !== request) return;
+        copy.classList.add('copied');
+        label.textContent = 'Copied';
+        timer = setTimeout(() => {
+          copy.classList.remove('copied');
+          label.textContent = 'Copy email';
+        }, 2200);
+      } catch {
+        if (id === request) label.textContent = 'Copy failed. Select the address above.';
+      }
+    };
   }
 
-  // ---- CV preview: fall back to buttons where the browser can't show PDFs inline ----
-  if(navigator.pdfViewerEnabled === false){ document.documentElement.classList.add('no-pdf'); }
-
-  var projects = document.querySelectorAll('.project');
-  var current = 0;
-  document.querySelectorAll('.controls button').forEach(function(button, index){
-    button.addEventListener('click', function(){
-      projects[current].hidden = true;
-      current = (current + (index ? 1 : -1) + projects.length) % projects.length;
-      projects[current].hidden = false;
+  const projects = [...document.querySelectorAll('.project')];
+  if (!projects.length) return;
+  const picker = document.querySelector('.picker');
+  const options = [...picker.children];
+  picker.hidden = false;
+  let current = 0;
+  function select(index){
+    current = (index + projects.length) % projects.length;
+    projects.forEach((project, i) => {
+      const active = current === i;
+      project.hidden = !active;
+      options[i].setAttribute('aria-current', String(active));
+      options[i].setAttribute('aria-label', options[i].textContent + ', project '+(i+1)+' of '+projects.length);
+      if (active) project.setAttribute('aria-current','true');
+      else project.removeAttribute('aria-current');
     });
+  }
+  options.forEach((button,i) => button.onclick = () => select(i));
+  document.querySelectorAll('.controls button').forEach((button,i) => {
+    button.onclick = () => select(current + (i ? 1 : -1));
   });
+  select(0);
 })();

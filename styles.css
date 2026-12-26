@@ -290,3 +290,37 @@ strong { color:var(--ink); font-weight:600 }
 .headphones { float:right; width:10cqw; margin-left:1cqw }
 .listing .next { background:#ddf6ed; color:#106346 }
 html:not(.js) .controls { display:none }
+
+.cv-glass { border-radius:33px }
+.note-when,.tl-when,.vol-when { font-variant-numeric:tabular-nums }
+.controls { inset-inline-end:0; bottom:0; height:48px; align-items:center }
+.project strong,.project span { margin-inline:0 }
+.picker { display:flex; margin-block-start:14px; margin-inline-end:100px; gap:4px }
+.picker button {
+  position:relative; flex:1; min-height:48px; padding:0;
+  color:var(--muted); font:550 clamp(12px,1.2vw,14px) var(--sans);
+  background:transparent; isolation:isolate;
+}
+.picker button::before {
+  content:''; position:absolute; inset:2px 0; z-index:-1; border-radius:10px;
+  background:var(--accent-soft); opacity:.45; transform:scale(.94);
+  transition:opacity .18s,transform .18s;
+}
+.picker button:hover::before { opacity:.85 }
+.picker button[aria-current=true] { color:var(--bg) }
+.picker button[aria-current=true]::before { background:var(--ink); opacity:1; transform:none }
+@media(max-width:440px) {
+  .picker { margin-inline-end:0 }
+  .controls { bottom:62px }
+  .project strong,.project span { margin-inline-end:100px }
+  .project span { font-size:12px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .project:not([hidden]) .art { animation:surface .2s ease-out }
+  @keyframes surface { from { opacity:.65; transform:scale(.975) } }
+}
+.copy { min-width:150px; margin-block-start:16px }
+.copy svg > * { transform-origin:center; transition:transform .16s,opacity .16s }
+.copy svg > path,.copy.copied g { opacity:0; transform:scale(.65) }
+.copy.copied svg > path { opacity:1; transform:none }
+.copy.copied { color:var(--accent-text) }

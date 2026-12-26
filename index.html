@@ -194,15 +194,15 @@
     <div class="bio">
       <span class="availability">Open to product roles</span>
       <h1>I’m Ahmed, a Product Owner <span>based in Cairo.</span></h1>
-      <p>At <strong>Areeb Technology</strong>, I work with six teams to bring two investment systems together. I own the roadmap, from the rules behind an approval to the dashboard people use to track it.</p>
+      <p>At <strong>Areeb Technology</strong>, I work with six teams to bring two investment systems together. When I write approval rules, I ask who can step in if someone loses access mid-request.</p>
       <div class="hero-ctas">
-        <a class="btn primary" href="/work/">Explore my work <span>→</span></a>
+        <a class="btn primary" href="/work/">See my projects <span>→</span></a>
         <a class="btn ghost" href="/cv/">View CV</a>
       </div>
     </div>
 
     <div class="showcase" role="region" aria-label="Selected projects" aria-roledescription="carousel">
-      <div aria-live="polite">
+      <div aria-live="polite" aria-atomic="true">
         <a class="project" href="/work/#investment">
           <div class="art investment" aria-hidden="true">
             <div class="screen">
@@ -226,8 +226,8 @@
             </div>
             <div class="notice"><b>✓</b><div>Investment approved<small>All reviews complete</small></div></div>
           </div>
-          <strong>Investment platform <svg width="0.85em" height="0.85em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></strong>
-          <span>Fintech · Dashboard concept</span>
+          <strong>Investment approvals <svg width="0.85em" height="0.85em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></strong>
+          <span>Dashboard concept · Sample data</span>
         </a>
         <a class="project" href="/work/meta-wizard-prd/" hidden>
           <div class="art setup" aria-hidden="true">
@@ -257,6 +257,9 @@
           <span>E-commerce · Listing concept</span>
         </a>
       </div>
+      <div class="picker" role="group" aria-label="Choose a project" hidden>
+        <button>Fintech</button><button>Meta</button><button>Amazon</button>
+      </div>
       <div class="controls">
         <button type="button" aria-label="Previous project">←</button>
         <button type="button" aria-label="Next project">→</button>
@@ -267,7 +270,7 @@
   <section class="story">
     <h2>How I got here</h2>
     <div>
-      <p>I studied electronics and communications engineering, then worked in software testing. I still think like a tester when I write a product spec. What happens if someone loses access halfway through an approval? Who can pick it up again?</p>
+      <p>I studied electronics and communications engineering, then worked in software testing. I still think like a tester when I write a product spec. I write down the cases where a process can break and what the person using it should see next.</p>
       <p>At Areeb, I bring those questions to engineering, compliance and operations before we plan a sprint. That’s helped us cut rework by <strong>30%</strong>.</p>
       <a href="/experience/">More about my experience →</a>
     </div>

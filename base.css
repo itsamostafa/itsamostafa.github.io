@@ -78,3 +78,26 @@ button:hover { background:var(--accent-soft) }
 @media(max-width:380px) {
   .detail .brand img { display:none }
 }
+
+[hidden] { display:none !important }
+body { transition:none }
+.theme-toggle,.burger,.controls button { width:44px; height:44px }
+@media(max-width:880px) {
+  .js .tabs.open { transform-origin:top right; max-height:65dvh; overflow:auto }
+  .js .tabs.open:dir(rtl) { transform-origin:top left }
+  .tabs a { min-height:44px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes unfold { from { opacity:0; transform:scale(.95) } }
+  @media(max-width:880px) { .js .tabs.open { animation:unfold 155ms ease-out } }
+  ::view-transition-old(root),::view-transition-new(root) { animation:none; mix-blend-mode:normal }
+  ::view-transition-new(root) { animation:spread 380ms ease-out both }
+  ::view-transition { pointer-events:none }
+  @keyframes spread {
+    from { clip-path:circle(0 at var(--origin)) }
+    to { clip-path:circle(145vmax at var(--origin)) }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important; transition:none !important }
+}
