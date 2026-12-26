@@ -101,3 +101,5 @@ body { transition:none }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none !important; transition:none !important }
 }
+.invite { margin-block:42px 0; padding-block:22px; border-top:1px solid var(--line); color:var(--body-text); font-size:16px }
+.invite a { display:inline-block; color:var(--accent-text); font-weight:600; text-underline-offset:4px }

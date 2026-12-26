@@ -324,3 +324,29 @@ html:not(.js) .controls { display:none }
 .copy svg > path,.copy.copied g { opacity:0; transform:scale(.65) }
 .copy.copied svg > path { opacity:1; transform:none }
 .copy.copied { color:var(--accent-text) }
+
+/* Paths for employers and project enquiries */
+.bio .location { font-size:15px; margin-top:-14px; color:var(--muted) }
+.hero-ctas { align-items:center }
+.text-link,.project-invite a,.page-intro a,.foot-meta a { color:var(--accent-text); font-weight:550; text-underline-offset:4px }
+.text-link { padding:12px 4px; font-size:15px }
+.case-top h2 { font-size:clamp(24px,3vw,32px); margin:0 0 14px }
+.case-top p,.case-cell p { font-size:16px }
+.case-cell h3 { margin:0 0 12px; font-size:17px }
+.subhead { font-size:clamp(25px,3vw,32px); scroll-margin-top:24px }
+.samples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px }
+.samples a { border-top:1px solid var(--line); padding-block:26px; text-decoration:none; display:flex; flex-direction:column }
+.samples span { font-size:14px; color:var(--muted) }
+.samples h3 { font-size:23px; margin:12px 0 0 }
+.samples p { color:var(--body-text); margin:12px 0 18px; max-width:50ch }
+.samples strong { margin-top:auto; color:var(--accent-text) }
+.samples a:hover strong { text-decoration:underline; text-underline-offset:4px }
+.project-invite { border-block:1px solid var(--line); padding-block:24px }
+.contact-panel { margin-block:clamp(42px,6vw,80px) }
+.contact-panel p { font-size:17px; margin-bottom:20px }
+.contact-links { margin-top:28px }
+@media(max-width:700px) {
+  .samples { grid-template-columns:1fr }
+  .hero-ctas { gap:8px }
+  .bio .btn { padding-inline:14px }
+}
