@@ -52,7 +52,16 @@ h1,h2,h3 { letter-spacing:-.035em; line-height:1.18 }
 }
 .island a { color:var(--ink); text-decoration:none }
 .brand { display:flex; align-items:center; gap:11px; margin-right:auto; letter-spacing:-.035em; font-size:18px; font-weight:650 }
-.brand img { border-radius:50% }
+/* Compact monogram wordmark, consistent across every page and both themes. */
+.brand { font-size:0; gap:0; line-height:1; flex-shrink:0; }
+.brand img { display:none; }
+.brand::before {
+  content:""; display:block; width:80px; height:46px; background:var(--ink);
+  -webkit-mask:url('/am-monogram.svg') center / contain no-repeat;
+  mask:url('/am-monogram.svg') center / contain no-repeat;
+  transition:background-color .2s ease;
+}
+.brand:hover::before { background:var(--accent-text); }
 .tabs { display:flex; gap:28px }
 .tabs a,.back { font-size:14px; font-weight:500; padding:8px 0 }
 .tabs a:not(.active) { color:var(--muted) }
@@ -72,11 +81,11 @@ button:hover { background:var(--accent-soft) }
   .js .burger { display:grid }
   .js .tabs { display:none; position:absolute; top:100%; width:100%; background:var(--surface); padding:18px; border:1px solid var(--line); border-radius:12px }
   .js .tabs.open { display:grid; gap:4px }
-  .brand { font-size:16px; gap:7px }
+  .brand { font-size:0; gap:0 }
   .back { font-size:13px }
 }
 @media(max-width:380px) {
-  .detail .brand img { display:none }
+  .brand::before { width:72px; height:42px }
 }
 
 [hidden] { display:none !important }
