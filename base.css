@@ -132,10 +132,13 @@ dialog.booking {
   dialog.booking { width:100vw; height:100vh; height:100dvh; border-radius:0 }
 }
 
+/* Shared footer spacing, including overview and detail pages. */
+footer.site-footer, footer.f { margin-top:24px; }
+
 /* Feed discovery — the same quiet footer row on overview and detail pages. */
 .footer-bottom {
-  max-width:var(--maxw); margin:22px auto 0; padding-top:18px;
-  border-top:1px solid var(--line); display:flex; flex-wrap:wrap;
+  max-width:var(--maxw); margin:22px auto 0; padding-top:12px;
+  display:flex; flex-wrap:wrap;
   align-items:center; justify-content:space-between; gap:8px 20px;
   color:var(--muted); font-family:var(--mono); font-size:12px; line-height:1.6;
 }
