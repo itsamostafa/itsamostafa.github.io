@@ -131,3 +131,9 @@ dialog.booking {
 @media (max-width:640px) {
   dialog.booking { width:100vw; height:100vh; height:100dvh; border-radius:0 }
 }
+
+/* Keep the expanded primary navigation comfortable before the mobile menu. */
+@media (min-width:881px) and (max-width:1050px) {
+  .island { gap:20px; }
+  .tabs { gap:clamp(14px,2vw,24px); }
+}
