@@ -55,9 +55,7 @@
         "width": 1200,
         "height": 630
       },
-      "author": {
-        "@id": "https://itsamostafa.github.io/#person"
-      },
+      "author": {"@type": "Person", "@id": "https://itsamostafa.github.io/#person", "name": "Ahmed Mostafa", "url": "https://itsamostafa.github.io/"},
       "publisher": {
         "@id": "https://itsamostafa.github.io/#person"
       },
@@ -177,6 +175,8 @@
   :root[data-theme="dark"] .share-btn.x:hover{ border-color:#e8eaed; color:#e8eaed; background:rgba(232,234,237,.10); }
 </style>
 <link rel="stylesheet" href="/base.css">
+<link rel="alternate" type="application/rss+xml" title="Ahmed Mostafa — RSS Feed" href="/rss.xml">
+<link rel="alternate" type="application/feed+json" title="Ahmed Mostafa — JSON Feed" href="/feed.json">
 </head>
 <body class="detail">
 <header class="island">
@@ -192,7 +192,7 @@
 
 <span class="eyebrow">Product Notes</span>
 <h1 class="title">Your pricing dashboard is a trust problem, not a data problem</h1>
-<div class="meta"><span>By Ahmed Mostafa</span><span><time datetime="2026-02-24">Feb 24, 2026</time></span><span>6 min read</span></div>
+<div class="meta"><span>By <a class="author-link" href="/" rel="author">Ahmed Mostafa</a></span><span><time datetime="2026-02-24">Feb 24, 2026</time></span><span>6 min read</span></div>
 <p class="lede">Every time a pricing dashboard project stalled on me, the postmortem wanted to blame the data. It was never the data.</p>
 
 <article>
@@ -244,8 +244,15 @@
 </div>
 </main>
 <footer class="f">
-  © <span id="y"></span> Ahmed Mostafa · <a href="/">Home</a> · <a href="/writing/">Writing</a> · <a href="mailto:ahmed.mostafa.works@gmail.com">Email</a> · <a href="https://linkedin.com/in/eng-ahmedmostafa" target="_blank" rel="noopener">LinkedIn</a>
-  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+  <a href="/">Home</a> · <a href="/writing/">Writing</a> · <a href="mailto:ahmed.mostafa.works@gmail.com">Email</a> · <a href="https://linkedin.com/in/eng-ahmedmostafa" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="footer-bottom">
+    <span>© <span data-copyright-year>2026</span> Ahmed Mostafa</span>
+    <nav class="footer-feeds" aria-label="Content feeds">
+      <a href="/rss.xml" type="application/rss+xml">RSS</a>
+      <span aria-hidden="true">·</span>
+      <a href="/feed.json" type="application/feed+json">JSON Feed</a>
+    </nav>
+  </div>
 </footer>
 <script src="/site.js" defer></script>
 </body>

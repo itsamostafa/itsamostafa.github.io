@@ -159,9 +159,7 @@
         "width": 1200,
         "height": 630
       },
-      "author": {
-        "@id": "https://itsamostafa.github.io/#person"
-      },
+      "author": {"@type": "Person", "@id": "https://itsamostafa.github.io/#person", "name": "Ahmed Mostafa", "url": "https://itsamostafa.github.io/"},
       "creator": {
         "@id": "https://itsamostafa.github.io/#person"
       },
@@ -225,6 +223,8 @@
     }
   ]
 }</script>
+<link rel="alternate" type="application/rss+xml" title="Ahmed Mostafa — RSS Feed" href="/rss.xml">
+<link rel="alternate" type="application/feed+json" title="Ahmed Mostafa — JSON Feed" href="/feed.json">
 </head>
 <body class="detail">
 <header class="island">
@@ -466,8 +466,15 @@
 </main>
 
 <footer class="f">
-  &copy; <span id="y"></span> Ahmed Mostafa &middot; <a href="/">Home</a> &middot; <a href="/work/">Work</a> &middot; <a href="mailto:ahmed.mostafa.works@gmail.com">Email</a> &middot; <a href="https://linkedin.com/in/eng-ahmedmostafa" target="_blank" rel="noopener">LinkedIn</a>
-  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+  <a href="/">Home</a> &middot; <a href="/work/">Work</a> &middot; <a href="mailto:ahmed.mostafa.works@gmail.com">Email</a> &middot; <a href="https://linkedin.com/in/eng-ahmedmostafa" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="footer-bottom">
+    <span>© <span data-copyright-year>2026</span> Ahmed Mostafa</span>
+    <nav class="footer-feeds" aria-label="Content feeds">
+      <a href="/rss.xml" type="application/rss+xml">RSS</a>
+      <span aria-hidden="true">·</span>
+      <a href="/feed.json" type="application/feed+json">JSON Feed</a>
+    </nav>
+  </div>
 </footer>
 <script src="/site.js" defer></script>
 </body>

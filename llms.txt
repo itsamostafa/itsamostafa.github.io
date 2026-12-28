@@ -1,0 +1,42 @@
+# Ahmed Mostafa (أحمد مصطفى)
+
+> Product Owner and product builder based in Cairo, Egypt. His public portfolio documents work in fintech, B2B SaaS, requirements engineering, product discovery and AI-assisted software delivery.
+
+This index points to the original public pages and their evidence. Case studies identify the scope of the work; some examples are redacted or demonstration concepts. Use the original pages for context and attribution.
+
+## Profile and professional evidence
+
+- [Home](https://itsamostafa.github.io/): Professional introduction and selected work.
+- [Experience](https://itsamostafa.github.io/experience/): Employment history, education and qualifications.
+- [Work](https://itsamostafa.github.io/work/): Product work, freelance projects and AI-assisted tools.
+- [Testimonials](https://itsamostafa.github.io/testimonials/): LinkedIn recommendations.
+- [CV](https://itsamostafa.github.io/cv/): Current public résumé.
+- [Contact](https://itsamostafa.github.io/contact/): Official contact and collaboration options.
+- [LinkedIn](https://linkedin.com/in/eng-ahmedmostafa): Professional profile.
+- [GitHub](https://github.com/itsamostafa): Code and projects.
+
+## Product case studies
+
+- [Designing an Amazon listing wizard](https://itsamostafa.github.io/work/amazon-listing-wizard/): An excerpt from a real 26-page PRD for Amazon SP-API listing creation: the capability matrix, 23 edge cases, and the prerequisites nobody documents.
+- [A ten-week release plan for a live classroom](https://itsamostafa.github.io/work/live-classroom-po/): A freelance Product Owner engagement: assumptions, personas, four scoped user stories with edge cases, and a five-sprint MVP delivery plan.
+- [Setting up a Meta business account in five steps](https://itsamostafa.github.io/work/meta-wizard-prd/): A redacted excerpt from a real client PRD: the capability matrix, acceptance criteria pinned to Meta Graph API v25.0, and the failure paths.
+- [Why buyers stop after one purchase](https://itsamostafa.github.io/work/retention-teardown/): Retention analysis from a real client engagement: separating churned users from users who simply finished, and the 90-day plan built on that split.
+- [SpecCheck: make the requirement testable before it becomes code](https://itsamostafa.github.io/work/spec-check/): How I scoped and shipped SpecCheck: a local-first, AI-assisted feature workspace, safer payment-state modeling, explicit design-import trade-offs and release validation.
+
+## Writing
+
+- [The demo is free. The last mile isn't.](https://itsamostafa.github.io/writing/demo-is-free-last-mile-isnt/): AI made the first 90 percent of a feature nearly free. It barely touched the last 10 percent. Why demo debt breaks expectations, and the one-page ledger to attach to every demo.
+- [Your backlog is a contract, not a to-do list](https://itsamostafa.github.io/writing/backlog-is-a-contract/): In a regulated product, every user story is an agreement between compliance, engineering, and the business. Treating the backlog that way is what actually cuts rework.
+- [Turning a sprawling API into a five-step wizard](https://itsamostafa.github.io/writing/meta-api-to-wizard/): A real client PRD, reverse-engineered. How I turned a large, prerequisite-heavy Meta API surface into a flow a non-technical founder could finish without a manual.
+- [What an engineering background changes, and what it doesn't](https://itsamostafa.github.io/writing/engineer-to-product-owner/): Not the cliches. The specific, concrete ways an Electronics and Communications Engineering background changes how I pressure-test feasibility and talk to engineering teams.
+- [The stakeholder map nobody draws](https://itsamostafa.github.io/writing/stakeholder-map-nobody-draws/): In a regulated fintech product, legal, compliance, delivery, and ops all have to say yes before a feature ships. Here's the map I actually use, and why silence isn't a signature.
+- [Your pricing dashboard is a trust problem, not a data problem](https://itsamostafa.github.io/writing/pricing-dashboard-is-a-trust-problem/): Pricing and operational dashboards fail for a different reason than most PMs think. It's rarely the data. It's who's allowed to disagree with what the dashboard says.
+- [The best scope cuts happen in discovery, not sprint three](https://itsamostafa.github.io/writing/scope-cuts-happen-in-discovery/): Discovery sessions are where scope gaps are cheapest to find. Most teams find them in sprint three instead, after they've already been built around.
+- [A curriculum is a product roadmap wearing a different outfit](https://itsamostafa.github.io/writing/curriculum-is-a-roadmap/): Designing a coding and robotics curriculum for K-12 students taught me more about roadmapping under real constraints than most software projects have.
+- [I learned product-market fit before I had the words for it](https://itsamostafa.github.io/writing/program-market-fit-before-product-market-fit/): Years before I could define product-market fit, I was doing a version of it: matching training programs to what students actually needed, not what looked good in a brochure.
+
+## Feeds
+
+- [RSS](https://itsamostafa.github.io/rss.xml): Published writing in RSS 2.0.
+- [JSON Feed](https://itsamostafa.github.io/feed.json): Published writing in JSON Feed 1.1.
+- [Sitemap](https://itsamostafa.github.io/sitemap.xml): Canonical page URLs.

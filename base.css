@@ -131,3 +131,20 @@ dialog.booking {
 @media (max-width:640px) {
   dialog.booking { width:100vw; height:100vh; height:100dvh; border-radius:0 }
 }
+
+/* Feed discovery — the same quiet footer row on overview and detail pages. */
+.footer-bottom {
+  max-width:var(--maxw); margin:22px auto 0; padding-top:18px;
+  border-top:1px solid var(--line); display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:space-between; gap:8px 20px;
+  color:var(--muted); font-family:var(--mono); font-size:12px; line-height:1.6;
+}
+.footer-feeds { display:flex; align-items:center; gap:9px; flex-shrink:0; }
+.footer-feeds a { color:var(--muted); text-decoration:none; display:inline-flex; align-items:center; min-height:32px; }
+.footer-feeds a:hover,footer.f .footer-feeds a:hover { color:var(--accent-text); text-decoration:underline; text-underline-offset:4px; }
+.footer-feeds a:focus-visible { outline:2px solid var(--accent-text); outline-offset:3px; border-radius:2px; }
+.meta .author-link { color:inherit; text-underline-offset:3px; }
+.meta .author-link:hover { color:var(--accent-text); }
+@media(max-width:520px) {
+  .footer-bottom { justify-content:center; text-align:center; }
+}

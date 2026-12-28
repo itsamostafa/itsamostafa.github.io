@@ -212,3 +212,8 @@
     dialog.showModal();
   });
 })();
+
+// Preserve a readable copyright year even when JavaScript is unavailable.
+document.querySelectorAll('[data-copyright-year]').forEach(node => {
+  node.textContent = new Date().getFullYear();
+});

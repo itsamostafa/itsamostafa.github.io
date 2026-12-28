@@ -1,0 +1,187 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Ahmed Mostafa — Product Management & Product Thinking",
+  "home_page_url": "https://itsamostafa.github.io/writing/",
+  "feed_url": "https://itsamostafa.github.io/feed.json",
+  "description": "Essays on product management, fintech, SaaS, requirements and AI-assisted software delivery.",
+  "language": "en",
+  "authors": [
+    {
+      "name": "Ahmed Mostafa",
+      "url": "https://itsamostafa.github.io/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://itsamostafa.github.io/writing/demo-is-free-last-mile-isnt/",
+      "url": "https://itsamostafa.github.io/writing/demo-is-free-last-mile-isnt/",
+      "title": "The demo is free. The last mile isn't.",
+      "content_text": "AI made the first 90 percent of a feature nearly free. It barely touched the last 10 percent. Why demo debt breaks expectations, and the one-page ledger to attach to every demo.",
+      "summary": "AI made the first 90 percent of a feature nearly free. It barely touched the last 10 percent. Why demo debt breaks expectations, and the one-page ledger to attach to every demo.",
+      "date_published": "2026-09-26T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "Ahmed Mostafa",
+          "url": "https://itsamostafa.github.io/"
+        }
+      ],
+      "language": "en",
+      "date_modified": "2026-09-26T09:00:00+00:00",
+      "tags": [
+        "Product Management"
+      ]
+    },
+    {
+      "id": "https://itsamostafa.github.io/writing/backlog-is-a-contract/",
+      "url": "https://itsamostafa.github.io/writing/backlog-is-a-contract/",
+      "title": "Your backlog is a contract, not a to-do list",
+      "content_text": "In a regulated product, every user story is an agreement between compliance, engineering, and the business. Treating the backlog that way is what actually cuts rework.",
+      "summary": "In a regulated product, every user story is an agreement between compliance, engineering, and the business. Treating the backlog that way is what actually cuts rework.",
+      "date_published": "2026-08-11T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "Ahmed Mostafa",
+          "url": "https://itsamostafa.github.io/"
+        }
+      ],
+      "language": "en",
+      "date_modified": "2026-08-11T09:00:00+00:00",
+      "tags": [
+        "Product Management"
+      ]
+    },
+    {
+      "id": "https://itsamostafa.github.io/writing/meta-api-to-wizard/",
+      "url": "https://itsamostafa.github.io/writing/meta-api-to-wizard/",
+      "title": "Turning a sprawling API into a five-step wizard",
+      "content_text": "A real client PRD, reverse-engineered. How I turned a large, prerequisite-heavy Meta API surface into a flow a non-technical founder could finish without a manual.",
+      "summary": "A real client PRD, reverse-engineered. How I turned a large, prerequisite-heavy Meta API surface into a flow a non-technical founder could finish without a manual.",
+      "date_published": "2026-07-06T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "Ahmed Mostafa",
+          "url": "https://itsamostafa.github.io/"
+        }
+      ],
+      "language": "en",
+      "date_modified": "2026-07-06T09:00:00+00:00",
+      "tags": [
+        "Product Management"
+      ]
+    },
+    {
+      "id": "https://itsamostafa.github.io/writing/engineer-to-product-owner/",
+      "url": "https://itsamostafa.github.io/writing/engineer-to-product-owner/",
+      "title": "What an engineering background changes, and what it doesn't",
+      "content_text": "Not the cliches. The specific, concrete ways an Electronics and Communications Engineering background changes how I pressure-test feasibility and talk to engineering teams.",
+      "summary": "Not the cliches. The specific, concrete ways an Electronics and Communications Engineering background changes how I pressure-test feasibility and talk to engineering teams.",
+      "date_published": "2026-05-19T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "Ahmed Mostafa",
+          "url": "https://itsamostafa.github.io/"
+        }
+      ],
+      "language": "en",
+      "date_modified": "2026-05-19T09:00:00+00:00",
+      "tags": [
+        "Product Management"
+      ]
+    },
+    {
+      "id": "https://itsamostafa.github.io/writing/stakeholder-map-nobody-draws/",
+      "url": "https://itsamostafa.github.io/writing/stakeholder-map-nobody-draws/",
+      "title": "The stakeholder map nobody draws",
+      "content_text": "In a regulated fintech product, legal, compliance, delivery, and ops all have to say yes before a feature ships. Here's the map I actually use, and why silence isn't a signature.",
+      "summary": "In a regulated fintech product, legal, compliance, delivery, and ops all have to say yes before a feature ships. Here's the map I actually use, and why silence isn't a signature.",
+      "date_published": "2026-04-02T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "Ahmed Mostafa",
+          "url": "https://itsamostafa.github.io/"
+        }
+      ],
+      "language": "en",
+      "date_modified": "2026-04-02T09:00:00+00:00",
+      "tags": [
+        "Product Management"
+      ]
+    },
+    {
+      "id": "https://itsamostafa.github.io/writing/pricing-dashboard-is-a-trust-problem/",
+      "url": "https://itsamostafa.github.io/writing/pricing-dashboard-is-a-trust-problem/",
+      "title": "Your pricing dashboard is a trust problem, not a data problem",
+      "content_text": "Pricing and operational dashboards fail for a different reason than most PMs think. It's rarely the data. It's who's allowed to disagree with what the dashboard says.",
+      "summary": "Pricing and operational dashboards fail for a different reason than most PMs think. It's rarely the data. It's who's allowed to disagree with what the dashboard says.",
+      "date_published": "2026-02-24T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "Ahmed Mostafa",
+          "url": "https://itsamostafa.github.io/"
+        }
+      ],
+      "language": "en",
+      "date_modified": "2026-02-24T09:00:00+00:00",
+      "tags": [
+        "Product Management"
+      ]
+    },
+    {
+      "id": "https://itsamostafa.github.io/writing/scope-cuts-happen-in-discovery/",
+      "url": "https://itsamostafa.github.io/writing/scope-cuts-happen-in-discovery/",
+      "title": "The best scope cuts happen in discovery, not sprint three",
+      "content_text": "Discovery sessions are where scope gaps are cheapest to find. Most teams find them in sprint three instead, after they've already been built around.",
+      "summary": "Discovery sessions are where scope gaps are cheapest to find. Most teams find them in sprint three instead, after they've already been built around.",
+      "date_published": "2026-01-13T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "Ahmed Mostafa",
+          "url": "https://itsamostafa.github.io/"
+        }
+      ],
+      "language": "en",
+      "date_modified": "2026-01-13T09:00:00+00:00",
+      "tags": [
+        "Product Management"
+      ]
+    },
+    {
+      "id": "https://itsamostafa.github.io/writing/curriculum-is-a-roadmap/",
+      "url": "https://itsamostafa.github.io/writing/curriculum-is-a-roadmap/",
+      "title": "A curriculum is a product roadmap wearing a different outfit",
+      "content_text": "Designing a coding and robotics curriculum for K-12 students taught me more about roadmapping under real constraints than most software projects have.",
+      "summary": "Designing a coding and robotics curriculum for K-12 students taught me more about roadmapping under real constraints than most software projects have.",
+      "date_published": "2025-12-08T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "Ahmed Mostafa",
+          "url": "https://itsamostafa.github.io/"
+        }
+      ],
+      "language": "en",
+      "date_modified": "2025-12-08T09:00:00+00:00",
+      "tags": [
+        "Product Management"
+      ]
+    },
+    {
+      "id": "https://itsamostafa.github.io/writing/program-market-fit-before-product-market-fit/",
+      "url": "https://itsamostafa.github.io/writing/program-market-fit-before-product-market-fit/",
+      "title": "I learned product-market fit before I had the words for it",
+      "content_text": "Years before I could define product-market fit, I was doing a version of it: matching training programs to what students actually needed, not what looked good in a brochure.",
+      "summary": "Years before I could define product-market fit, I was doing a version of it: matching training programs to what students actually needed, not what looked good in a brochure.",
+      "date_published": "2025-11-17T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "Ahmed Mostafa",
+          "url": "https://itsamostafa.github.io/"
+        }
+      ],
+      "language": "en",
+      "date_modified": "2025-11-17T09:00:00+00:00",
+      "tags": [
+        "Product Management"
+      ]
+    }
+  ]
+}
