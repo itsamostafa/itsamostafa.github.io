@@ -84,7 +84,24 @@ try{
       const cp=document.querySelector('[data-copy-url]');if(cp){cp.click();await Promise.resolve();await Promise.resolve();check(window.__copied===cp.dataset.copyUrl,'share copy')}
       const email=document.querySelector('.copy');if(email){email.click();await Promise.resolve();await Promise.resolve();check(window.__copied&&window.__copied.includes('@'),'email copy')}
       const picker=document.querySelector('.picker');if(picker){picker.children[1].click();check(document.querySelectorAll('.project')[1].hidden===false,'project picker')}
-      const book=document.querySelector('[data-book]');if(book){book.click();const d=document.querySelector('dialog');check(d.open&&new URL(d.querySelector('iframe').src).hostname==='calendly.com','booking dialog');d.close()}
+      const footer=document.querySelector('.brand-footer');
+      if(location.pathname!=='/404.html'){
+        check(!!footer,'brand footer');
+        const cards=[...footer.querySelectorAll('.footer-card')];
+        check(cards.length===4,'four contact cards');
+        check(cards.map(a=>a.querySelector('strong').textContent).join('|')==='LinkedIn|GitHub|Email|Book a call','footer labels');
+        check(cards.every(a=>a.getBoundingClientRect().height>=44),'footer card touch targets');
+        check(footer.querySelector('.footer-feeds a[href="/rss.xml"]')&&footer.querySelector('.footer-feeds a[href="/feed.json"]'),'footer feed discovery');
+        check(getComputedStyle(footer.querySelector('.footer-availability'),'::before').animationName==='none','reduced motion footer availability');
+        check(getComputedStyle(footer.querySelector('.footer-cards')).gridTemplateColumns.split(' ').length===(innerWidth===390?1:2),'responsive footer card grid');
+      }
+      for(const book of document.querySelectorAll('[data-book]')){
+        book.click();const d=document.querySelector('dialog[open]');
+        check(d&&new URL(d.querySelector('iframe').src).hostname==='calendly.com','booking dialog');
+        d.close();
+        await new Promise(resolve=>d.addEventListener('close',resolve,{once:true}));
+        check(document.activeElement===book,'booking focus restored');
+      }
       return true;
     })()`);
     assert(result);

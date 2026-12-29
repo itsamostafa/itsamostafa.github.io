@@ -195,38 +195,39 @@
 })();
 
 (() => {
-  const link = document.querySelector('[data-book]');
-  if (!link || !window.HTMLDialogElement) return;
-  link.setAttribute('aria-haspopup', 'dialog');
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const dialog = document.createElement('dialog');
-    dialog.className = 'booking';
-    dialog.setAttribute('aria-label', 'Intro Call');
-    dialog.innerHTML = `<form method="dialog"><strong>Intro Call · 30 min</strong>
-      <button aria-label="Close booking">×</button></form>
-      <iframe title="Choose a time with Ahmed Mostafa" referrerpolicy="strict-origin-when-cross-origin" allow="camera 'none'; microphone 'none'; geolocation 'none'"></iframe>`;
-    const url = new URL(link.href);
-    const theme = getComputedStyle(document.documentElement);
-    const color = name => theme.getPropertyValue(name).trim().replace(/^#/, '');
-    url.search = new URLSearchParams({
-      embed_domain: location.hostname, embed_type: 'Inline',
-      hide_event_type_details: '1',
-      ...(document.documentElement.dataset.theme === 'dark'
-        ? { background_color: color('--surface'), text_color: color('--ink'), primary_color: color('--accent-text') }
-        : { primary_color: '244dda' })
+  if (!window.HTMLDialogElement) return;
+  document.querySelectorAll('[data-book]').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const dialog = document.createElement('dialog');
+      dialog.className = 'booking';
+      dialog.setAttribute('aria-label', 'Intro Call');
+      dialog.innerHTML = `<form method="dialog"><strong>Intro Call · 30 min</strong>
+        <button aria-label="Close booking">×</button></form>
+        <iframe title="Choose a time with Ahmed Mostafa" referrerpolicy="strict-origin-when-cross-origin" allow="camera 'none'; microphone 'none'; geolocation 'none'"></iframe>`;
+      const url = new URL(link.href);
+      const theme = getComputedStyle(document.documentElement);
+      const color = name => theme.getPropertyValue(name).trim().replace(/^#/, '');
+      url.search = new URLSearchParams({
+        embed_domain: location.hostname, embed_type: 'Inline',
+        hide_event_type_details: '1',
+        ...(document.documentElement.dataset.theme === 'dark'
+          ? { background_color: color('--surface'), text_color: color('--ink'), primary_color: color('--accent-text') }
+          : { primary_color: '244dda' })
+      });
+      dialog.querySelector('iframe').src = url.href;
+      dialog.addEventListener('click', e => {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        dialog.remove();
+        link.focus({preventScroll: true});
+      });
+      document.body.append(dialog);
+      dialog.showModal();
     });
-    dialog.querySelector('iframe').src = url.href;
-    dialog.addEventListener('click', e => {
-      if (e.target === dialog) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      dialog.remove();
-      link.focus({preventScroll: true});
-    });
-    document.body.append(dialog);
-    dialog.showModal();
   });
 })();
 
