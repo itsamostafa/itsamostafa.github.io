@@ -94,6 +94,12 @@ try{
         check(cards.map(a=>a.querySelector('strong').textContent).join('|')==='LinkedIn|GitHub|Email|Book a call','footer labels');
         check(cards[1].querySelector('.footer-card-text > span').textContent==='Explore what I built','updated GitHub description');
         check(cards.every(a=>a.getBoundingClientRect().height>=44),'footer card touch targets');
+        if(location.pathname==='/'){
+          const glass=getComputedStyle(document.querySelector('.content-flow .section'));
+          const footerGlass=getComputedStyle(footer);
+          check(footerGlass.backgroundImage===glass.backgroundImage&&footerGlass.backdropFilter===glass.backdropFilter,'footer shares glass card surface');
+          check(footerGlass.paddingTop==='10px'&&footerGlass.paddingBottom==='6px','compact footer padding');
+        }
         check(footer.querySelector('.footer-feeds a[href="/rss.xml"]')&&footer.querySelector('.footer-feeds a[href="/feed.json"]'),'footer feed discovery');
         check(getComputedStyle(footer.querySelector('.footer-availability'),'::before').animationName==='none','reduced motion footer availability');
         check(getComputedStyle(footer.querySelector('.footer-cards')).gridTemplateColumns.split(' ').length===(innerWidth===390?2:4),'responsive footer card grid');
