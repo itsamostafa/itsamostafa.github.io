@@ -153,6 +153,8 @@ try{
   return {top,first,moving,fixed:getComputedStyle(footer).position==='fixed',bottomAligned:Math.abs(r.bottom-innerHeight)<2,widthAligned:Math.abs(r.left)<2&&Math.abs(r.right-document.documentElement.clientWidth)<2};
  })()`);
  assert(Object.values(scrollChecks).every(Boolean),'scroll-linked cards, first-scroll navigation and fixed footer reveal: '+JSON.stringify(scrollChecks));
+ // Test an incoming legacy URL from another document, not an in-page hash edit.
+ await navigate('/writing/');
  await navigate('/#work');await sleep(250);assert.equal(await evalJS('location.pathname'),'/work/');
  await navigate('/resume');await sleep(250);assert.equal(await evalJS('location.pathname'),'/cv/');
  await navigate('/constructor');assert.equal(await evalJS('location.pathname'),'/constructor');
