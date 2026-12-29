@@ -150,7 +150,7 @@ try{
   const moving=initial!==card.style.getPropertyValue('--shift');
   window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});await wait();
   const r=footer.getBoundingClientRect();
-  return {top,first,moving,fixed:getComputedStyle(footer).position==='fixed',bottomAligned:Math.abs(r.bottom-innerHeight)<2,widthAligned:Math.abs(r.width-innerWidth)<2};
+  return {top,first,moving,fixed:getComputedStyle(footer).position==='fixed',bottomAligned:Math.abs(r.bottom-innerHeight)<2,widthAligned:Math.abs(r.left)<2&&Math.abs(r.right-document.documentElement.clientWidth)<2};
  })()`);
  assert(Object.values(scrollChecks).every(Boolean),'scroll-linked cards, first-scroll navigation and fixed footer reveal: '+JSON.stringify(scrollChecks));
  await navigate('/#work');await sleep(250);assert.equal(await evalJS('location.pathname'),'/work/');
