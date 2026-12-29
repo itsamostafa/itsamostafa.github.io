@@ -63,6 +63,7 @@
 
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  /* Temporarily disable switching to light mode.
   const toggle = document.querySelector('#themeToggle');
   let transition;
   let dark = root.dataset.theme === 'dark';
@@ -83,6 +84,7 @@
     root.style.setProperty('--origin', (box.left + box.width/2)+'px '+(box.top + box.height/2)+'px');
     transition = document.startViewTransition(apply);
   });
+  */
 
   if(navigator.pdfViewerEnabled === false) root.classList.add('no-pdf');
 

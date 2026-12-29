@@ -48,7 +48,7 @@ try{
  await call('Fetch.enable',{patterns:[{urlPattern:'https://www.googletagmanager.com/*'},{urlPattern:'https://calendly.com/*'}]});
  async function evalJS(expression,contextId,sessionId){const result=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,...(contextId?{contextId}:{})},sessionId);if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);return result.result.value}
  async function navigate(path){pathname=path;const done=new Promise(r=>loaded=r);await call('Page.navigate',{url:base+path});await Promise.race([done,sleep(10000).then(()=>{throw Error('Navigation timeout: '+path)})]);loaded=null;await sleep(80)}
- // Test each page in all four viewport/theme combinations.
+ // Test each page in desktop and mobile with both saved theme preferences.
  const pages=(await readdir(root,{recursive:true})).filter(x=>x.endsWith('.html')).map(x=>'/'+x.replace(/index\.html$/,'')).sort();
  let tested=0;const failures=[];
  for(const width of [1440,390])for(const theme of ['light','dark']){
@@ -62,12 +62,20 @@ try{
     const result=await evalJS(`(async()=>{
       const check=(ok,msg)=>{if(!ok)throw Error(msg)};
       const root=document.documentElement;
-      check(root.dataset.theme===${JSON.stringify(theme)},'theme initialization');
+      check(root.dataset.theme==='dark','forced dark mode');
       check(root.scrollWidth<=innerWidth+2,'horizontal overflow');
       check(!!document.querySelector('title')&&!!document.querySelector('h1'),'title/h1');
       check(!!document.querySelector('nav[aria-label]'),'navigation');
-      const toggle=document.querySelector('#themeToggle');toggle.click();
-      check(root.dataset.theme!==${JSON.stringify(theme)},'theme toggle');
+      check(!document.querySelector('#themeToggle'),'theme toggle disabled');
+      const video=document.querySelector('#motionVideo');
+      if(location.pathname==='/'){
+        check(video?.paused&&!video.hasAttribute('src'),'reduced-motion video fallback');
+        check(document.querySelector('#motionPause').textContent==='Play background','motion toggle');
+        const borders=[...document.querySelectorAll('.showcase .art')].map(art=>getComputedStyle(art).borderColor);
+        check(borders.length===3&&new Set(borders).size===1,'neutral project borders');
+        document.querySelector('.scroll-cue').click();
+        check(location.hash==='#selected-projects'&&document.activeElement.id==='selected-projects','scroll cue');
+      }
       if(${width}===390){const b=document.querySelector('#burger');if(b){b.click();check(b.getAttribute('aria-expanded')==='true','menu open');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));check(b.getAttribute('aria-expanded')==='false','menu close')}else check(!!document.querySelector('a.back'),'detail page back navigation')}
       const cp=document.querySelector('[data-copy-url]');if(cp){cp.click();await Promise.resolve();await Promise.resolve();check(window.__copied===cp.dataset.copyUrl,'share copy')}
       const email=document.querySelector('.copy');if(email){email.click();await Promise.resolve();await Promise.resolve();check(window.__copied&&window.__copied.includes('@'),'email copy')}

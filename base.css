@@ -5,6 +5,7 @@
   font-display: swap;
 }
 :root {
+  /* Temporarily disable light-mode colors.
   --bg:#fafaf8;
   --surface:white;
   --ink:#161719;
@@ -16,6 +17,8 @@
   --accent:#244dda;
   --accent-text:#2048cd;
   --accent-soft:#eaf0ff;
+  */
+  --accent:#244dda;
   --sans:Geist,Arial,sans-serif;
   --serif:var(--sans);
   --mono:ui-monospace,monospace;

@@ -9,7 +9,7 @@ out.mkdir()
 files = [
     "404.html", "index.html", "Geist-LICENSE.txt", "LICENSE",
     "ahmed-mostafa-product.pdf", "am-monogram.svg", "apple-touch-icon.png",
-    "base.css", "favicon-16.png", "favicon-32.png", "favicon.ico",
+    "base.css", "cinema.css", "cinema.js", "sunset-poster.jpg", "sunset-source.txt", "favicon-16.png", "favicon-32.png", "favicon.ico",
     "feed.json", "geist.woff2", "llms.txt", "og-image.png", "photo.jpg",
     "robots.txt", "rss.xml", "site.js", "sitemap.xml", "styles.css", "testimonials.css",
 ]
