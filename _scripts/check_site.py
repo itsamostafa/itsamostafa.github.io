@@ -11,10 +11,14 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
         self.policy = ""; self.canonical = ""; self.links = []; self.scripts = []
-        self.script = None; self.children = []
+        self.script = None; self.children = []; self.styles = []; self.style = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         assert not any(k.startswith("on") for k in a), f"Inline handler: {tag}"
+        assert "style" not in a, f"Inline style attribute: {tag}"
+        if tag == "style": self.style = ""
+        if tag == "img": assert "alt" in a
+        if tag == "iframe": assert a.get("title")
         if a.get("http-equiv", "").lower() == "content-security-policy":
             self.policy = a["content"]
         if tag == "script" and "src" not in a:
@@ -30,7 +34,10 @@ class Page(HTMLParser):
             assert "noopener" in a.get("rel", "").split()
     def handle_data(self, data):
         if self.script is not None: self.script[1] += data
+        if self.style is not None: self.style += data
     def handle_endtag(self, tag):
+        if tag == "style" and self.style is not None:
+            self.styles.append(self.style); self.style = None
         if tag == "script" and self.script is not None:
             self.scripts.append(self.script); self.script = None
 def hash_script(s):
@@ -39,6 +46,8 @@ def check_scripts(page, policy):
     directives = dict((x.strip().split()[0], x.strip().split()[1:]) for x in policy.split(";") if x.strip())
     assert "'unsafe-inline'" not in directives["script-src"]
     assert "'unsafe-eval'" not in directives["script-src"]
+    assert "'unsafe-inline'" not in directives["style-src"]
+    for style in page.styles: assert hash_script(style) in directives["style-src"], "Unhashed inline style"
     for kind, source in page.scripts:
         assert hash_script(source) in directives["script-src"], "Unhashed inline script"
         if kind == "application/ld+json": json.loads(source)
