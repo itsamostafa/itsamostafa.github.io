@@ -44,7 +44,7 @@
    if(!enabled){video.src=sources[sourceIndex];enabled=true}video.play().catch(updateLabel)
  }
  video.addEventListener('error',()=>{sourceIndex++;enabled=false;if(sourceIndex>=sources.length){video.removeAttribute('src');video.load()}videoState()});
- video.addEventListener('play',updateLabel);video.addEventListener('pause',updateLabel);
+ video.addEventListener('play',()=>{if(mq.matches||saveData()||manuallyPaused||d.hidden)video.pause();updateLabel()});video.addEventListener('pause',updateLabel);
  pause.addEventListener('click',()=>{manuallyPaused=!video.paused;videoState()});
  navigator.connection?.addEventListener('change',videoState);
  mq.addEventListener('change',()=>{videoState();queue()});d.addEventListener('visibilitychange',()=>{if(d.hidden)video.pause();else videoState()});
@@ -52,5 +52,13 @@
  menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));tabs.classList.toggle('open',!open)});
  tabs.addEventListener('click',e=>{if(e.target.closest('a')){tabs.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
  d.addEventListener('keydown',e=>{if(e.key==='Escape'){tabs.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+ d.querySelector('.scroll-cue').addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   const target=d.querySelector('#selected-projects');
+   event.preventDefault();
+   target.focus({preventScroll:true});
+   target.scrollIntoView({behavior:mq.matches?'instant':'smooth'});
+   history.replaceState(null,'','#selected-projects');
+ });
  videoState();motion();
 })();

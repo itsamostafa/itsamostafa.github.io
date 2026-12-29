@@ -41,11 +41,12 @@ try{
   if(msg.method==='Fetch.requestPaused'){
    const url=new URL(p.request.url);
    const isAnalytics=url.hostname==='www.googletagmanager.com';
+   if(url.hostname==='videos.pexels.com'){await call('Fetch.failRequest',{requestId:p.requestId,errorReason:'Aborted'});return;}
    try{await call('Fetch.fulfillRequest',{requestId:p.requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:isAnalytics?'application/javascript':'text/html'}],body:Buffer.from(isAnalytics?'':'<!doctype html><title>Booking stub</title>').toString('base64')});}catch(e){if(!String(e).includes('Invalid InterceptionId'))problems.push(String(e));}
   }
  };
  await call('Page.enable');await call('Runtime.enable');await call('Log.enable');
- await call('Fetch.enable',{patterns:[{urlPattern:'https://www.googletagmanager.com/*'},{urlPattern:'https://calendly.com/*'}]});
+ await call('Fetch.enable',{patterns:[{urlPattern:'https://www.googletagmanager.com/*'},{urlPattern:'https://calendly.com/*'},{urlPattern:'https://videos.pexels.com/*'}]});
  async function evalJS(expression,contextId,sessionId){const result=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,...(contextId?{contextId}:{})},sessionId);if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);return result.result.value}
  async function navigate(path){pathname=path;const done=new Promise(r=>loaded=r);await call('Page.navigate',{url:base+path});await Promise.race([done,sleep(10000).then(()=>{throw Error('Navigation timeout: '+path)})]);loaded=null;await sleep(80)}
  // Test each page in desktop and mobile with both saved theme preferences.
@@ -77,10 +78,11 @@ try{
         check(document.querySelector('h1').textContent.includes('Product Manager'),'updated hero copy');
         const borders=[...document.querySelectorAll('.showcase .art')].map(art=>getComputedStyle(art).borderColor);
         check(borders.length===3&&new Set(borders).size===1,'neutral project borders');
+        check([...document.querySelectorAll('.project-grid .project')].every(a=>!a.hidden),'all project cards visible');
         document.querySelector('.scroll-cue').click();
         check(location.hash==='#selected-projects'&&document.activeElement.id==='selected-projects','scroll cue');
       }
-      if(${width}===390){const b=document.querySelector('#burger');if(b){b.click();check(b.getAttribute('aria-expanded')==='true','menu open');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));check(b.getAttribute('aria-expanded')==='false','menu close')}else check(!!document.querySelector('a.back'),'detail page back navigation')}
+      if(${width}===390){const b=document.querySelector('#burger, .nav .burger');if(b){b.click();check(b.getAttribute('aria-expanded')==='true','menu open');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));check(b.getAttribute('aria-expanded')==='false','menu close')}else check(!!document.querySelector('a.back'),'detail page back navigation')}
       const cp=document.querySelector('[data-copy-url]');if(cp){cp.click();await Promise.resolve();await Promise.resolve();check(window.__copied===cp.dataset.copyUrl,'share copy')}
       const email=document.querySelector('.copy');if(email){email.click();await Promise.resolve();await Promise.resolve();check(window.__copied&&window.__copied.includes('@'),'email copy')}
       const picker=document.querySelector('.picker');if(picker){picker.children[1].click();check(document.querySelectorAll('.project')[1].hidden===false,'project picker')}
@@ -90,10 +92,11 @@ try{
         const cards=[...footer.querySelectorAll('.footer-card')];
         check(cards.length===4,'four contact cards');
         check(cards.map(a=>a.querySelector('strong').textContent).join('|')==='LinkedIn|GitHub|Email|Book a call','footer labels');
+        check(cards[1].querySelector('.footer-card-text > span').textContent==='Explore what I built','updated GitHub description');
         check(cards.every(a=>a.getBoundingClientRect().height>=44),'footer card touch targets');
         check(footer.querySelector('.footer-feeds a[href="/rss.xml"]')&&footer.querySelector('.footer-feeds a[href="/feed.json"]'),'footer feed discovery');
         check(getComputedStyle(footer.querySelector('.footer-availability'),'::before').animationName==='none','reduced motion footer availability');
-        check(getComputedStyle(footer.querySelector('.footer-cards')).gridTemplateColumns.split(' ').length===(innerWidth===390?1:2),'responsive footer card grid');
+        check(getComputedStyle(footer.querySelector('.footer-cards')).gridTemplateColumns.split(' ').length===(innerWidth===390?2:4),'responsive footer card grid');
       }
       for(const book of document.querySelectorAll('[data-book]')){
         book.click();const d=document.querySelector('dialog[open]');
@@ -126,9 +129,26 @@ try{
   }
   await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:init.identifier});
  }
+ await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+ await navigate('/');
+ assert(await evalJS(`(async()=>{
+  const wait=()=>new Promise(r=>setTimeout(r,400));
+  const nav=document.querySelector('.nav'),footer=document.querySelector('.site-footer'),card=document.querySelector('.motion-project');
+  const top=getComputedStyle(nav).opacity==='0'&&getComputedStyle(footer).visibility==='hidden';
+  window.scrollTo({top:1,behavior:'instant'});await wait();
+  const first=getComputedStyle(nav).opacity==='1';
+  const initial=card.style.getPropertyValue('--shift');
+  window.scrollTo({top:600,behavior:'instant'});await wait();
+  const moving=initial!==card.style.getPropertyValue('--shift');
+  window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});await wait();
+  const r=footer.getBoundingClientRect();
+  return top&&first&&moving&&getComputedStyle(footer).position==='fixed'&&Math.abs(r.bottom-innerHeight)<2&&Math.abs(r.width-innerWidth)<2;
+ })()`),'scroll-linked cards, first-scroll navigation and fixed footer reveal');
  await navigate('/#work');await sleep(250);assert.equal(await evalJS('location.pathname'),'/work/');
  await navigate('/resume');await sleep(250);assert.equal(await evalJS('location.pathname'),'/cv/');
  await navigate('/constructor');assert.equal(await evalJS('location.pathname'),'/constructor');
  console.log(JSON.stringify({tested,total:pages.length*4,failures},null,2));
  if(failures.length)process.exitCode=1;
 }finally{ws?.close();chrome.kill();server.close();await sleep(250);await rm(profile,{recursive:true,force:true}).catch(()=>{})}
+
