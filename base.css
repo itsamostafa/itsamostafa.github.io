@@ -154,3 +154,7 @@ footer.site-footer, footer.f { margin-top:24px; }
 @media(max-width:520px) {
   .footer-bottom { justify-content:center; text-align:center; }
 }
+
+/* Feed icons inherit the footer link color in either theme. */
+.footer-feeds a { gap:6px; }
+.footer-feeds a::before { content:""; display:inline-block; width:12px; height:12px; flex:0 0 12px; background-color:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%203a10%2010%200%200%201%2010%2010M3%207a6%206%200%200%201%206%206%22%2F%3E%3Ccircle%20cx%3D%223.2%22%20cy%3D%2212.8%22%20r%3D%221%22%20fill%3D%22black%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%203a10%2010%200%200%201%2010%2010M3%207a6%206%200%200%201%206%206%22%2F%3E%3Ccircle%20cx%3D%223.2%22%20cy%3D%2212.8%22%20r%3D%221%22%20fill%3D%22black%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
