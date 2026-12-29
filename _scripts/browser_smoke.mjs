@@ -30,7 +30,7 @@ try{
  ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
  await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
  let serial=0, pending=new Map(), problems=[], loaded, pathname='';
- function call(method,params={}){return new Promise((ok,fail)=>{const id=++serial;pending.set(id,{ok,fail});ws.send(JSON.stringify({id,method,params}))})}
+ function call(method,params={},sessionId){return new Promise((ok,fail)=>{const id=++serial;pending.set(id,{ok,fail});ws.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}))})}
  ws.onmessage=async event=>{
   const msg=JSON.parse(event.data);
   if(msg.id){const p=pending.get(msg.id);if(p){pending.delete(msg.id);msg.error?p.fail(Error(msg.error.message)):p.ok(msg.result)}return}
@@ -46,7 +46,7 @@ try{
  };
  await call('Page.enable');await call('Runtime.enable');await call('Log.enable');
  await call('Fetch.enable',{patterns:[{urlPattern:'https://www.googletagmanager.com/*'},{urlPattern:'https://calendly.com/*'}]});
- async function evalJS(expression,contextId){const result=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,...(contextId?{contextId}:{})});if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);return result.result.value}
+ async function evalJS(expression,contextId,sessionId){const result=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,...(contextId?{contextId}:{})},sessionId);if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);return result.result.value}
  async function navigate(path){pathname=path;const done=new Promise(r=>loaded=r);await call('Page.navigate',{url:base+path});await Promise.race([done,sleep(10000).then(()=>{throw Error('Navigation timeout: '+path)})]);loaded=null;await sleep(80)}
  // Test each page in all four viewport/theme combinations.
  const pages=(await readdir(root,{recursive:true})).filter(x=>x.endsWith('.html')).map(x=>'/'+x.replace(/index\.html$/,'')).sort();
@@ -68,7 +68,7 @@ try{
       check(!!document.querySelector('nav[aria-label]'),'navigation');
       const toggle=document.querySelector('#themeToggle');toggle.click();
       check(root.dataset.theme!==${JSON.stringify(theme)},'theme toggle');
-      if(${width}===390){const b=document.querySelector('#burger');b.click();check(b.getAttribute('aria-expanded')==='true','menu open');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));check(b.getAttribute('aria-expanded')==='false','menu close')}
+      if(${width}===390){const b=document.querySelector('#burger');if(b){b.click();check(b.getAttribute('aria-expanded')==='true','menu open');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));check(b.getAttribute('aria-expanded')==='false','menu close')}else check(!!document.querySelector('a.back'),'detail page back navigation')}
       const cp=document.querySelector('[data-copy-url]');if(cp){cp.click();await Promise.resolve();await Promise.resolve();check(window.__copied===cp.dataset.copyUrl,'share copy')}
       const email=document.querySelector('.copy');if(email){email.click();await Promise.resolve();await Promise.resolve();check(window.__copied&&window.__copied.includes('@'),'email copy')}
       const picker=document.querySelector('.picker');if(picker){picker.children[1].click();check(document.querySelectorAll('.project')[1].hidden===false,'project picker')}
@@ -77,10 +77,20 @@ try{
     })()`);
     assert(result);
     if(path==='/work/spec-check/'){
-      const tree=await call('Page.getFrameTree');const child=tree.frameTree.childFrames.find(f=>f.frame.url==='about:srcdoc');
-      assert(child,'prototype frame');
-      const world=await call('Page.createIsolatedWorld',{frameId:child.frame.id,worldName:'smoke'});
-      assert(await evalJS(`(()=>{const sections=[...document.querySelectorAll('section')];const input=sections[0].querySelector('input');if(input){input.value=input.type==='number'?'1':'Test'};document.querySelector('#restart').click();return sections[0].hidden===false&&sections.slice(1).every(x=>x.hidden)})()`,world.executionContextId),'prototype reset');
+      assert(await evalJS("document.querySelector('iframe[sandbox]').contentDocument===null"),'opaque sandbox origin');
+      const expression=`(()=>{const sections=[...document.querySelectorAll('section')];sections[0].querySelector('[data-to="3"]').click();if(sections[3].hidden||!sections[0].hidden)return false;sections[3].querySelector('button').click();return !sections[0].hidden&&sections.slice(1).every(x=>x.hidden)})()`;
+      const tree=await call('Page.getFrameTree');const child=tree.frameTree.childFrames?.find(f=>f.frame.url==='about:srcdoc');
+      if(child){
+        const world=await call('Page.createIsolatedWorld',{frameId:child.frame.id,worldName:'smoke'});
+        assert(await evalJS(expression,world.executionContextId),'prototype pending/status flow');
+      }else{
+        const targets=await call('Target.getTargets');
+        const target=targets.targetInfos.find(t=>t.type==='iframe'&&t.url==='about:srcdoc');
+        assert(target,'prototype frame target');
+        const attached=await call('Target.attachToTarget',{targetId:target.targetId,flatten:true});
+        assert(await evalJS(expression,undefined,attached.sessionId),'prototype pending/status flow');
+        await call('Target.detachFromTarget',{sessionId:attached.sessionId});
+      }
     }
     assert.deepEqual(problems,[]);tested++;
    }catch(e){failures.push({path,width,theme,error:String(e),problems})}
