@@ -112,6 +112,21 @@
     };
   }
 
+  document.querySelectorAll('[data-copy-url]').forEach(button => {
+    const label = button.querySelector('span');
+    let timer;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyUrl);
+        label.textContent = 'Copied';
+      } catch {
+        label.textContent = 'Copy failed';
+      }
+      timer = setTimeout(() => label.textContent = 'Copy link', 1600);
+    });
+  });
+
   const projects = [...document.querySelectorAll('.project')];
   if (!projects.length) return;
   const picker = document.querySelector('.picker');
@@ -189,7 +204,7 @@
     dialog.setAttribute('aria-label', 'Intro Call');
     dialog.innerHTML = `<form method="dialog"><strong>Intro Call · 30 min</strong>
       <button aria-label="Close booking">×</button></form>
-      <iframe title="Choose a time with Ahmed Mostafa"></iframe>`;
+      <iframe title="Choose a time with Ahmed Mostafa" referrerpolicy="strict-origin-when-cross-origin" allow="camera 'none'; microphone 'none'; geolocation 'none'"></iframe>`;
     const url = new URL(link.href);
     const theme = getComputedStyle(document.documentElement);
     const color = name => theme.getPropertyValue(name).trim().replace(/^#/, '');

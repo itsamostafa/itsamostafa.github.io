@@ -1,0 +1,8 @@
+.DS_Store
+.claude/
+.env
+.env.*
+!.env.example
+_site/
+__pycache__/
+*.pyc
