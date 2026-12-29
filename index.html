@@ -72,87 +72,158 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Person",
-      "@id": "https://itsamostafa.github.io/#person",
-      "name": "Ahmed Mostafa",
-      "givenName": "Ahmed",
-      "familyName": "Mostafa",
-      "alternateName": "أحمد مصطفى",
-      "url": "https://itsamostafa.github.io/",
-      "mainEntityOfPage": { "@id": "https://itsamostafa.github.io/#webpage" },
-      "image": {
-        "@type": "ImageObject",
-        "@id": "https://itsamostafa.github.io/#primaryimage",
-        "url": "https://itsamostafa.github.io/photo.jpg",
-        "contentUrl": "https://itsamostafa.github.io/photo.jpg",
-        "caption": "Ahmed Mostafa, Product Owner and Product Manager"
-      },
-      "jobTitle": ["Product Owner", "Product Manager"],
-      "description": "Ahmed Mostafa is a Product Owner and product builder in Cairo, Egypt, working across fintech, B2B SaaS, product strategy, requirements and AI-assisted delivery.",
-      "disambiguatingDescription": "Product Owner at Areeb Technology in Cairo, Egypt, specializing in regulated fintech and enterprise SaaS. Engineer by training (Electronics & Communications) with hands-on software testing experience.",
-      "email": "mailto:ahmed.mostafa.works@gmail.com",
-      "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
-      "workLocation": { "@type": "Place", "name": "Cairo, Egypt" },
-      "nationality": { "@type": "Country", "name": "Egypt" },
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Areeb Technology",
-        "url": "https://areebgroup.com/"
-      },
-      "hasOccupation": [
-        {
-          "@type": "Occupation",
-          "name": "Product Owner",
-          "occupationLocation": { "@type": "City", "name": "Cairo, Egypt" },
-          "skills": "Backlog management, PRD and BRD authoring, requirements engineering, acceptance criteria, stakeholder alignment, Scrum and Nexus, regulated fintech delivery"
-        },
-        {
-          "@type": "Occupation",
-          "name": "Product Manager",
-          "occupationLocation": { "@type": "City", "name": "Cairo, Egypt" },
-          "skills": "Product discovery, roadmapping, pricing and packaging, multi-tenant SaaS, retention analysis, API-driven product design"
-        }
-      ],
-      "hasCredential": [
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Professional Scrum Product Owner I (PSPO I)",
-          "credentialCategory": "Professional Certification",
-          "recognizedBy": { "@type": "Organization", "name": "Scrum.org" }
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Scrum Fundamentals Professional Certificate (SFPC)",
-          "credentialCategory": "Professional Certification",
-          "recognizedBy": { "@type": "Organization", "name": "CertiProf" }
-        }
-      ],
-      "alumniOf": { "@type": "CollegeOrUniversity", "name": "CIC Canadian International College" },
-      "knowsAbout": ["Product Management", "Product Ownership", "إدارة المنتجات", "برودكت أونر", "Fintech", "Agile", "Scrum", "Nexus", "Business Analysis", "Requirements Engineering", "PRD", "BRD", "SaaS", "Multi-tenant SaaS", "Product Discovery", "Product Strategy", "Product Roadmapping", "API Product Design", "AI-assisted Product Development", "Product Analytics", "Stakeholder Management", "Acceptance Criteria"],
-      "knowsLanguage": [
-        { "@type": "Language", "name": "English", "alternateName": "en" },
-        { "@type": "Language", "name": "Arabic", "alternateName": "ar" }
-      ],
-      "sameAs": [
-        "https://linkedin.com/in/eng-ahmedmostafa",
-        "https://github.com/itsamostafa"
-      ]
-    },
-    {
       "@type": "ProfilePage",
       "@id": "https://itsamostafa.github.io/#webpage",
       "url": "https://itsamostafa.github.io/",
       "name": "Ahmed Mostafa — Product Owner & Product Manager",
       "description": "Ahmed Mostafa is a Product Owner and product builder in Cairo, Egypt, working across fintech, B2B SaaS, product strategy, requirements and AI-assisted delivery.",
       "inLanguage": "en",
-      "isPartOf": { "@id": "https://itsamostafa.github.io/#website" },
-      "about": { "@id": "https://itsamostafa.github.io/#person" },
-      "mainEntity": { "@id": "https://itsamostafa.github.io/#person" },
-      "primaryImageOfPage": { "@id": "https://itsamostafa.github.io/#primaryimage" },
+      "isPartOf": {
+        "@id": "https://itsamostafa.github.io/#website"
+      },
+      "about": {
+        "@id": "https://itsamostafa.github.io/#person"
+      },
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://itsamostafa.github.io/#person",
+        "name": "Ahmed Mostafa",
+        "givenName": "Ahmed",
+        "familyName": "Mostafa",
+        "alternateName": "أحمد مصطفى",
+        "url": "https://itsamostafa.github.io/",
+        "mainEntityOfPage": {
+          "@id": "https://itsamostafa.github.io/#webpage"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "@id": "https://itsamostafa.github.io/#primaryimage",
+          "url": "https://itsamostafa.github.io/photo.jpg",
+          "contentUrl": "https://itsamostafa.github.io/photo.jpg",
+          "caption": "Ahmed Mostafa, Product Owner and Product Manager"
+        },
+        "jobTitle": [
+          "Product Owner",
+          "Product Manager"
+        ],
+        "description": "Ahmed Mostafa is a Product Owner and product builder in Cairo, Egypt, working across fintech, B2B SaaS, product strategy, requirements and AI-assisted delivery.",
+        "disambiguatingDescription": "Product Owner at Areeb Technology in Cairo, Egypt, specializing in regulated fintech and enterprise SaaS. Engineer by training (Electronics & Communications) with hands-on software testing experience.",
+        "email": "mailto:ahmed.mostafa.works@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cairo",
+          "addressCountry": "EG"
+        },
+        "workLocation": {
+          "@type": "Place",
+          "name": "Cairo, Egypt"
+        },
+        "nationality": {
+          "@type": "Country",
+          "name": "Egypt"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Areeb Technology",
+          "url": "https://areebgroup.com/"
+        },
+        "hasOccupation": [
+          {
+            "@type": "Occupation",
+            "name": "Product Owner",
+            "occupationLocation": {
+              "@type": "City",
+              "name": "Cairo, Egypt"
+            },
+            "skills": "Backlog management, PRD and BRD authoring, requirements engineering, acceptance criteria, stakeholder alignment, Scrum and Nexus, regulated fintech delivery"
+          },
+          {
+            "@type": "Occupation",
+            "name": "Product Manager",
+            "occupationLocation": {
+              "@type": "City",
+              "name": "Cairo, Egypt"
+            },
+            "skills": "Product discovery, roadmapping, pricing and packaging, multi-tenant SaaS, retention analysis, API-driven product design"
+          }
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Professional Scrum Product Owner I (PSPO I)",
+            "credentialCategory": "Professional Certification",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Scrum.org"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Scrum Fundamentals Professional Certificate (SFPC)",
+            "credentialCategory": "Professional Certification",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "CertiProf"
+            }
+          }
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "CIC Canadian International College"
+        },
+        "knowsAbout": [
+          "Product Management",
+          "Product Ownership",
+          "إدارة المنتجات",
+          "برودكت أونر",
+          "Fintech",
+          "Agile",
+          "Scrum",
+          "Nexus",
+          "Business Analysis",
+          "Requirements Engineering",
+          "PRD",
+          "BRD",
+          "SaaS",
+          "Multi-tenant SaaS",
+          "Product Discovery",
+          "Product Strategy",
+          "Product Roadmapping",
+          "API Product Design",
+          "AI-assisted Product Development",
+          "Product Analytics",
+          "Stakeholder Management",
+          "Acceptance Criteria"
+        ],
+        "knowsLanguage": [
+          {
+            "@type": "Language",
+            "name": "English",
+            "alternateName": "en"
+          },
+          {
+            "@type": "Language",
+            "name": "Arabic",
+            "alternateName": "ar"
+          }
+        ],
+        "sameAs": [
+          "https://linkedin.com/in/eng-ahmedmostafa",
+          "https://github.com/itsamostafa"
+        ]
+      },
+      "primaryImageOfPage": {
+        "@id": "https://itsamostafa.github.io/#primaryimage"
+      },
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://itsamostafa.github.io/" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://itsamostafa.github.io/"
+          }
         ]
       }
     },
@@ -163,9 +234,15 @@
       "name": "Ahmed Mostafa, Product Owner & Product Manager",
       "alternateName": "Ahmed Mostafa",
       "inLanguage": "en",
-      "about": { "@id": "https://itsamostafa.github.io/#person" },
-      "publisher": { "@id": "https://itsamostafa.github.io/#person" },
-      "copyrightHolder": { "@id": "https://itsamostafa.github.io/#person" }
+      "about": {
+        "@id": "https://itsamostafa.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://itsamostafa.github.io/#person"
+      },
+      "copyrightHolder": {
+        "@id": "https://itsamostafa.github.io/#person"
+      }
     }
   ]
 }
