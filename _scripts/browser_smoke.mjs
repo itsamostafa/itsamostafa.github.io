@@ -70,7 +70,11 @@ try{
       const video=document.querySelector('#motionVideo');
       if(location.pathname==='/'){
         check(video?.paused&&!video.hasAttribute('src'),'reduced-motion video fallback');
-        check(document.querySelector('#motionPause').textContent==='Play background','motion toggle');
+        check(document.querySelector('#motionPause').hidden,'motion control hidden when reduced motion is enabled');
+        check(getComputedStyle(document.querySelector('.motion-bg')).position==='fixed','fixed cinema backdrop');
+        check(getComputedStyle(document.querySelector('.availability'),'::before').animationName==='none','reduced motion availability dot');
+        check(document.querySelectorAll('.cinema-project-card,.story').length===6,'layered homepage cards');
+        check(document.querySelector('h1').textContent.includes('Product Manager'),'updated hero copy');
         const borders=[...document.querySelectorAll('.showcase .art')].map(art=>getComputedStyle(art).borderColor);
         check(borders.length===3&&new Set(borders).size===1,'neutral project borders');
         document.querySelector('.scroll-cue').click();
