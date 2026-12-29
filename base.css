@@ -255,3 +255,26 @@ footer.site-footer, footer.f { margin-top:24px; }
 .footer-monogram{width:46px;height:32px;flex-basis:46px}.footer-identity{gap:10px}.footer-identity-text strong{font-size:16px}.footer-identity-text>span,.footer-availability{font-size:12px}
 .footer-nav a,.brand-footer .footer-feeds a{min-height:36px}.brand-footer .footer-bottom{margin-top:6px;padding-top:6px}
 @media(max-width:700px){.footer-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-footer .footer-inner{gap:8px}.footer-nav{gap:0 12px}}
+
+/* Footer navigation and feed discovery share a single compact row. */
+.brand-footer .footer-meta {
+  grid-column:1/-1; display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:space-between; gap:0 20px; min-width:0;
+}
+.brand-footer .footer-meta .footer-nav {
+  display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:0 15px;
+}
+.brand-footer .footer-meta .footer-bottom {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end;
+  width:auto; max-width:none; margin:0; padding:0; border:0;
+  gap:0 16px; text-align:left;
+}
+.brand-footer .footer-meta .footer-feeds { display:flex; align-items:center; gap:12px; }
+.brand-footer .footer-meta .footer-feeds a { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.brand-footer .footer-meta .footer-feeds a::before { content:none; }
+.brand-footer .footer-meta .footer-feeds svg { flex:none; }
+@media(max-width:700px) {
+  .brand-footer .footer-meta { justify-content:flex-start; }
+  .brand-footer .footer-meta .footer-nav { gap:0 12px; }
+  .brand-footer .footer-meta .footer-bottom { justify-content:flex-start; gap:0 12px; }
+}

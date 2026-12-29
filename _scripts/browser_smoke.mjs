@@ -101,6 +101,14 @@ try{
           check(footerGlass.paddingTop==='10px'&&footerGlass.paddingBottom==='6px','compact footer padding');
         }
         check(footer.querySelector('.footer-feeds a[href="/rss.xml"]')&&footer.querySelector('.footer-feeds a[href="/feed.json"]'),'footer feed discovery');
+        const footerMeta=footer.querySelector('.footer-meta'), footerNav=footer.querySelector('.footer-nav'), footerBottom=footer.querySelector('.footer-bottom');
+        check(footerMeta?.contains(footerNav)&&footerMeta.contains(footerBottom),'footer navigation and metadata grouped');
+        check(getComputedStyle(footerBottom).borderTopWidth==='0px','no footer metadata separator');
+        check([...footer.querySelectorAll('.footer-feeds a')].every(a=>a.querySelector('svg')),'feed icons');
+        if(location.pathname==='/'&&innerWidth>=1000){
+          const navBox=footerNav.getBoundingClientRect(), bottomBox=footerBottom.getBoundingClientRect();
+          check(Math.abs(navBox.y+navBox.height/2-bottomBox.y-bottomBox.height/2)<2,'desktop footer metadata shares navigation line');
+        }
         check(getComputedStyle(footer.querySelector('.footer-availability'),'::before').animationName==='none','reduced motion footer availability');
         check(getComputedStyle(footer.querySelector('.footer-cards')).gridTemplateColumns.split(' ').length===(innerWidth===390?2:4),'responsive footer card grid');
       }
