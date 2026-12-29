@@ -138,9 +138,10 @@ try{
  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
  await navigate('/');
- assert(await evalJS(`(async()=>{
+ const scrollChecks=await evalJS(`(async()=>{
   const wait=()=>new Promise(r=>setTimeout(r,400));
   const nav=document.querySelector('.nav'),footer=document.querySelector('.site-footer'),card=document.querySelector('.motion-project');
+  await wait(); // Allow the initial nav opacity transition to settle.
   const top=getComputedStyle(nav).opacity==='0'&&getComputedStyle(footer).visibility==='hidden';
   window.scrollTo({top:1,behavior:'instant'});await wait();
   const first=getComputedStyle(nav).opacity==='1';
@@ -149,8 +150,9 @@ try{
   const moving=initial!==card.style.getPropertyValue('--shift');
   window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});await wait();
   const r=footer.getBoundingClientRect();
-  return top&&first&&moving&&getComputedStyle(footer).position==='fixed'&&Math.abs(r.bottom-innerHeight)<2&&Math.abs(r.width-innerWidth)<2;
- })()`),'scroll-linked cards, first-scroll navigation and fixed footer reveal');
+  return {top,first,moving,fixed:getComputedStyle(footer).position==='fixed',bottomAligned:Math.abs(r.bottom-innerHeight)<2,widthAligned:Math.abs(r.width-innerWidth)<2};
+ })()`);
+ assert(Object.values(scrollChecks).every(Boolean),'scroll-linked cards, first-scroll navigation and fixed footer reveal: '+JSON.stringify(scrollChecks));
  await navigate('/#work');await sleep(250);assert.equal(await evalJS('location.pathname'),'/work/');
  await navigate('/resume');await sleep(250);assert.equal(await evalJS('location.pathname'),'/cv/');
  await navigate('/constructor');assert.equal(await evalJS('location.pathname'),'/constructor');
