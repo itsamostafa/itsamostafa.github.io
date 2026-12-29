@@ -6,7 +6,7 @@ import {join, extname, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
 const root=resolve('_site');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.pdf':'application/pdf','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.pdf':'application/pdf','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4'};
 const server=createServer(async(req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   let file=resolve(root,'.'+pathname);
@@ -69,10 +69,10 @@ try{
       check(!!document.querySelector('nav[aria-label]'),'navigation');
       check(!document.querySelector('#themeToggle'),'theme toggle disabled');
       const video=document.querySelector('#motionVideo');
+      check(video?.paused&&!video.hasAttribute('src'),'reduced-motion video fallback on every page');
+      check(document.querySelector('#motionPause').hidden,'motion control hidden when reduced motion is enabled');
+      check(getComputedStyle(document.querySelector('.motion-bg')).position==='fixed','fixed cinema backdrop on every page');
       if(location.pathname==='/'){
-        check(video?.paused&&!video.hasAttribute('src'),'reduced-motion video fallback');
-        check(document.querySelector('#motionPause').hidden,'motion control hidden when reduced motion is enabled');
-        check(getComputedStyle(document.querySelector('.motion-bg')).position==='fixed','fixed cinema backdrop');
         check(getComputedStyle(document.querySelector('.availability'),'::before').animationName==='none','reduced motion availability dot');
         check(document.querySelectorAll('.cinema-project-card,.story').length===6,'layered homepage cards');
         check(document.querySelector('h1').textContent.includes('Product Manager'),'updated hero copy');
@@ -161,6 +161,13 @@ try{
   return {top,first,moving,fixed:getComputedStyle(footer).position==='fixed',bottomAligned:Math.abs(r.bottom-innerHeight)<2,widthAligned:Math.abs(r.left)<2&&Math.abs(r.right-document.documentElement.clientWidth)<2};
  })()`);
  assert(Object.values(scrollChecks).every(Boolean),'scroll-linked cards, first-scroll navigation and fixed footer reveal: '+JSON.stringify(scrollChecks));
+ await navigate('/work/');
+ const interior=await evalJS(`(async()=>{
+  const v=document.querySelector('#motionVideo');
+  for(let i=0;i<30&&!v.currentSrc.endsWith('/sunset.mp4');i++)await new Promise(r=>setTimeout(r,100));
+  return document.body.classList.contains('sunset-interior')&&v.currentSrc.endsWith('/sunset.mp4')&&getComputedStyle(document.querySelector('.motion-bg')).position==='fixed';
+ })()`);
+ assert(interior,'interior page uses the fixed sunset video and local fallback');
  // Test an incoming legacy URL from another document, not an in-page hash edit.
  await navigate('/writing/');
  await navigate('/#work');await sleep(250);assert.equal(await evalJS('location.pathname'),'/work/');
@@ -169,4 +176,5 @@ try{
  console.log(JSON.stringify({tested,total:pages.length*4,failures},null,2));
  if(failures.length)process.exitCode=1;
 }finally{ws?.close();chrome.kill();server.close();await sleep(250);await rm(profile,{recursive:true,force:true}).catch(()=>{})}
+
 
