@@ -17,7 +17,7 @@ const server=createServer(async(req,res)=>{
   res.writeHead(error?404:200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(body);
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const base='http://127.0.0.1:'+server.address().port;
+const base=process.env.SITE_BASE||'http://127.0.0.1:'+server.address().port;
 const profile=await mkdtemp(join(tmpdir(),'portfolio-browser-'));
 const chrome=spawn(process.env.CHROME_BIN||'google-chrome',['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));

@@ -19,6 +19,7 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -54,3 +55,30 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+
+  verify:
+    name: Verify live deployment
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: deploy
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact deployed revision
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Recreate public artifact
+        run: |
+          python3 _scripts/generate_discovery.py
+          python3 _scripts/build_site.py
+          python3 _scripts/check_site.py
+          python3 _scripts/check_secrets.py
+      - name: Verify live bytes, exclusions and headers
+        run: python3 _scripts/check_live.py
+      - name: Repeat browser tests against live deployment
+        env:
+          SITE_BASE: https://itsamostafa.github.io
+        run: node _scripts/browser_smoke.mjs
