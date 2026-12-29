@@ -132,6 +132,7 @@
   const projects = [...document.querySelectorAll('.project')];
   if (!projects.length) return;
   const picker = document.querySelector('.picker');
+  if (!picker) return;
   const options = [...picker.children];
   picker.hidden = false;
   let current = 0;
@@ -235,3 +236,4 @@
 document.querySelectorAll('[data-copyright-year]').forEach(node => {
   node.textContent = new Date().getFullYear();
 });
+

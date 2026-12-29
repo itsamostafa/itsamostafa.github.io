@@ -244,3 +244,14 @@ footer.site-footer, footer.f { margin-top:24px; }
   .footer-monogram { width:56px; flex-basis:56px; height:36px; }
   .brand-footer .footer-bottom { text-align:center; }
 }
+
+
+/* Compact brand hub */
+.brand-footer{padding:16px clamp(16px,3vw,40px) 10px}
+.brand-footer .footer-inner{gap:10px;max-width:var(--maxw)}
+.footer-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.brand-footer a.footer-card{min-height:50px;padding:8px 10px;gap:8px;border-radius:8px}
+.footer-card-text{gap:0}.footer-card-text strong{font-size:13px}.footer-card-text>span{font-size:11px}.footer-card>svg:first-child{width:18px;height:18px}.footer-card .footer-arrow{width:14px;height:14px}
+.footer-monogram{width:46px;height:32px;flex-basis:46px}.footer-identity{gap:10px}.footer-identity-text strong{font-size:16px}.footer-identity-text>span,.footer-availability{font-size:12px}
+.footer-nav a,.brand-footer .footer-feeds a{min-height:36px}.brand-footer .footer-bottom{margin-top:6px;padding-top:6px}
+@media(max-width:700px){.footer-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-footer .footer-inner{gap:8px}.footer-nav{gap:0 12px}}
