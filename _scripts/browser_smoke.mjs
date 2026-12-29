@@ -41,7 +41,7 @@ try{
   if(msg.method==='Fetch.requestPaused'){
    const url=new URL(p.request.url);
    const isAnalytics=url.hostname==='www.googletagmanager.com';
-   await call('Fetch.fulfillRequest',{requestId:p.requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:isAnalytics?'application/javascript':'text/html'}],body:Buffer.from(isAnalytics?'':'<!doctype html><title>Booking stub</title>').toString('base64')});
+   try{await call('Fetch.fulfillRequest',{requestId:p.requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:isAnalytics?'application/javascript':'text/html'}],body:Buffer.from(isAnalytics?'':'<!doctype html><title>Booking stub</title>').toString('base64')});}catch(e){if(!String(e).includes('Invalid InterceptionId'))problems.push(String(e));}
   }
  };
  await call('Page.enable');await call('Runtime.enable');await call('Log.enable');

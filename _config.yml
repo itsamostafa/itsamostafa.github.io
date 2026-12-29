@@ -1,0 +1,9 @@
+# Fallback exclusions for GitHub's branch-based Jekyll Pages build.
+exclude:
+  - README.md
+  - _scripts
+  - _site
+  - .claude
+  - .DS_Store
+  - .gitignore
+  - .github
