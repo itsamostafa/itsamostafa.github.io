@@ -250,7 +250,7 @@
 
 <link rel="alternate" type="application/rss+xml" title="Ahmed Mostafa — RSS Feed" href="/rss.xml">
 <link rel="alternate" type="application/feed+json" title="Ahmed Mostafa — JSON Feed" href="/feed.json">
-<link rel="stylesheet" href="/cinema.css?v=20261229">
+<link rel="stylesheet" href="/cinema.css?v=20261229-layered">
 </head>
 <body class="sunset-cinema">
 <!-- Sunset footage by Akash P G. See /sunset-source.txt. -->
@@ -285,9 +285,10 @@
   <div class="intro">
     <div class="bio">
       <span class="availability">Open to remote work worldwide</span>
-      <h1>I’m Ahmed, a Product Owner <span>in fintech.</span></h1>
-      <p>At <strong>Areeb Technology</strong>, I work with six teams to combine two investment systems. We cut rework by <strong>30%</strong> after changing how we review requirements and plan sprints.</p>
-      <p class="location">Based in Cairo, Egypt. Open to relocation and freelance projects.</p>
+      <h1>I’m Ahmed, a Product Manager <span>with an engineering background.</span></h1>
+      <p>I work at the intersection of product, business and technology, turning complex problems into products that people can actually use.</p>
+      <p>My experience spans fintech, enterprise platforms and AI-powered products, from shaping strategy to building and shipping solutions.</p>
+      <p class="location">Based in Cairo, Egypt. Open to relocation and global opportunities.</p>
       <div class="hero-ctas">
         <a class="btn primary" data-book href="https://calendly.com/ahmed-mostafa-works/30min">Book a Call</a>
         <a class="btn ghost" href="/work/">See my work</a>
@@ -295,12 +296,15 @@
       </div>
       <div class="cinema-controls">
         <a class="scroll-cue" href="#selected-projects">Scroll down <span aria-hidden="true">↓</span></a>
-        <button type="button" id="motionPause" hidden>Play background</button>
+        <button type="button" id="motionPause" class="motion-access" hidden>Pause background</button>
       </div>
     </div>
 
-    <div class="cinema-work-heading" id="selected-projects" tabindex="-1">
-      <h2>Selected projects</h2>
+  </div>
+
+  <section class="cinema-project-card cinema-card" id="selected-projects" aria-labelledby="projects-title" tabindex="-1">
+    <div class="cinema-work-heading">
+      <h2 id="projects-title">Selected projects</h2>
       <a href="/work/">See all work →</a>
     </div>
     <div class="showcase" role="region" aria-label="Selected projects" aria-roledescription="carousel">
@@ -367,7 +371,7 @@
         <button type="button" aria-label="Next project">→</button>
       </div>
     </div>
-  </div>
+  </section>
 
   <section class="story">
     <h2>How I work</h2>
@@ -440,6 +444,6 @@
 
 <script src="/site.js?v=20261229-cinema" defer></script>
 
-<script src="/cinema.js?v=20261229" defer></script>
+<script src="/cinema.js?v=20261229-layered" defer></script>
 </body>
 </html>
